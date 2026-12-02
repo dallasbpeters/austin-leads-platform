@@ -9,7 +9,8 @@ export default defineConfig({
     environment: 'node',
     globals: true,
     setupFiles: ['./src/__tests__/setup.ts'],
-    exclude: ['**/e2e/**', '**/node_modules/**', '**/dist/**'],
+    // site-agent/ is its own package with its own node:test suite.
+    exclude: ['**/e2e/**', '**/node_modules/**', '**/dist/**', 'site-agent/**'],
     passWithNoTests: true,
     server: {
       deps: {

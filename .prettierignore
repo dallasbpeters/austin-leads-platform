@@ -9,3 +9,4 @@ skills
 .agents
 .claude
 next-env.d.ts
+site-agent
