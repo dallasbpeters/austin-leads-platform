@@ -48,7 +48,11 @@ export default defineTool({
     "Public repos (tsrp, tandra) make their section public: no customer details, lead counts, revenue, or another site's private findings there.",
   ].join(' '),
   inputSchema: z.object({
-    title: z.string().min(8).max(100).describe('e.g. "Site report, Dec 7: 4 sites, 3 PRs, 2 SEO drafts"'),
+    title: z
+      .string()
+      .min(8)
+      .max(100)
+      .describe('Email subject only, never put on a public issue. e.g. "Site report, Dec 7: 4 sites, 3 PRs, 2 SEO drafts"'),
     summary: z
       .string()
       .min(40)
@@ -65,11 +69,13 @@ export default defineTool({
   label: { start: () => 'File the run report' },
   endsTurn: true,
   async execute({ title, summary, sites }) {
+    const reportDate = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' })
     // File every issue, but never let a GitHub failure lose the report: the email goes out either way.
     const filed = await Promise.all(
       sites.map(({ site, body }) => {
         const s = getSite(site)
-        return fileSiteIssue(s, `${s.name}: ${title}`, body)
+        // The combined title can mention other sites, so each repo's issue gets a neutral title of its own.
+        return fileSiteIssue(s, `${s.name}: site report, ${reportDate}`, body)
       }),
     )
     const sections = sites.map(({ site, body }) => {

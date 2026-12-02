@@ -35,16 +35,24 @@ export type Site = {
 
 export const TAX_CREDIT_SITE: SiteId = 'tsrp'
 
+/** Read here, not from config.ts, so this file keeps no imports. */
+const env = (name: string): string | undefined => process.env[name]?.trim() || undefined
+const envInt = (name: string, fallback: number): number => {
+  const n = Number(env(name))
+  return Number.isInteger(n) && n >= 0 ? n : fallback
+}
+
 export const SITES: Site[] = [
   {
     id: 'tsrp',
     name: 'Texas Solar and Roofing Pros',
-    url: 'https://www.texassolarandroofingpros.com',
-    repo: 'dallasbpeters/austin-leads-platform',
-    baseBranch: 'main',
+    // TSRP keeps its older single-site env overrides, so a staging setup can point elsewhere.
+    url: env('SITE_URL') ?? 'https://www.texassolarandroofingpros.com',
+    repo: env('GITHUB_REPO') ?? 'dallasbpeters/austin-leads-platform',
+    baseBranch: env('GITHUB_BASE_BRANCH') ?? 'main',
     githubTokenEnv: 'GITHUB_TOKEN',
     publicRepo: true,
-    sanity: { projectId: 'xuhfhjna', dataset: 'production', readTokenEnv: 'SANITY_API_READ_TOKEN' },
+    sanity: { projectId: env('SANITY_PROJECT_ID') ?? 'xuhfhjna', dataset: env('SANITY_DATASET') ?? 'production', readTokenEnv: 'SANITY_API_READ_TOKEN' },
     rulesFiles: ['AGENTS.md', 'CLAUDE.md', 'DESIGN.md'],
     rules: [
       'There is no federal solar tax credit. It expired December 31, 2025. Never mention it.',
@@ -55,7 +63,7 @@ export const SITES: Site[] = [
     banned: [],
     extraBlockedPaths: [],
     prsPerRun: 2,
-    maxOpenPrs: 3,
+    maxOpenPrs: envInt('SITE_AGENT_MAX_OPEN_PRS', 3),
   },
   {
     id: 'tandra',
