@@ -7,9 +7,9 @@ export default defineAgent({
   // Claude Sonnet 5.5 on AI Gateway. Set explicitly so builds don't need the model catalog.
   modelContextWindowTokens: 1_000_000,
   limits: {
-    // A nightly run reads several pages and files. Cap it near $3 so a runaway loop can't cost real money (about $90 a month at most).
+    // Runs twice a week. Cap each run near $5 so a runaway loop can't cost real money (about $45 a month at most).
     sessionUsage: ({ total }) =>
-      (total.costUsd ?? 0) >= 3 || total.inputTokens - total.cacheReadTokens >= 1_200_000,
+      (total.costUsd ?? 0) >= 5 || total.inputTokens - total.cacheReadTokens >= 2_000_000,
     sessionTimeoutMs: 6 * 60 * 60 * 1_000,
   },
 })
