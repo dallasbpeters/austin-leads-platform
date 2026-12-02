@@ -62,10 +62,10 @@ export const SCENE_TYPES = [
     label: 'Sign-off',
     hint: 'Logo, phone number, and the closing line. Put it last.',
     fields: [
-      field('sub', 'Phone', { placeholder: '(512) 775-0561' }),
+      field('sub', 'Phone', { placeholder: '(512) 400-3763' }),
       field('headline', 'Closing line', { placeholder: 'Free estimate · No pressure' }),
     ],
-    defaults: { duration: 4, sub: '(512) 775-0561', headline: 'Free estimate · No pressure' },
+    defaults: { duration: 4, sub: '(512) 400-3763', headline: 'Free estimate · No pressure' },
   },
   {
     type: 'lights',
@@ -131,13 +131,13 @@ const THEME_COPY = {
       hint: 'One statement on a brand panel.',
       placeholders: {
         eyebrow: 'Austin Energy',
-        headline: '$4,000 back, then 9.91 cents a kWh',
+        headline: '$4,000 back, then 12.89 cents a kWh',
         sub: 'The credit shows up as a line on the same bill.',
       },
       defaults: {
         duration: 5,
         eyebrow: 'Austin Energy',
-        headline: '$4,000 back, then 9.91 cents a kWh',
+        headline: '$4,000 back, then 12.89 cents a kWh',
         sub: 'The credit shows up as a line on the same bill.',
       },
     },
@@ -279,7 +279,7 @@ const dollarsWords = (whole, cents) => {
   return pennies ? `${dollars} and ${numberWords(pennies)} ${pennies === 1 ? 'cent' : 'cents'}` : dollars
 }
 
-/** "(512) 775-0561" → "five one two, seven seven five, zero five six one": digit by digit, a pause per group. */
+/** "(512) 400-3763" → "five one two, seven seven five, zero five six one": digit by digit, a pause per group. */
 const phoneWords = (text) =>
   text
     .split(/\D+/)

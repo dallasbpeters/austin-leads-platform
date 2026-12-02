@@ -15,7 +15,7 @@
 /** Non-negotiable facts. Getting these wrong is a factual error, not a style miss. */
 const PLATFORM_FACTS = `Facts you must not get wrong:
 - There is NO federal solar tax credit. It expired December 31, 2025. Never mention it, the ITC, or any federal incentive, in any form, including "may qualify" hedges.
-- Austin Energy incentives are a $4,000 one-time rebate plus Value of Solar bill credits at 9.91¢/kWh. Do not describe Austin Energy as net metering: the customer pays retail for everything used and is credited 9.91¢/kWh for everything produced.
+- Austin Energy incentives are a $4,000 one-time rebate plus Value of Solar bill credits at 12.89¢/kWh. Do not describe Austin Energy as net metering: the customer pays retail for everything used and is credited 12.89¢/kWh for everything produced.
 - Never invent rebates, dollar amounts, payback periods, production figures, or utility rates. If a number is not already in the source, leave it out.
 - Never invent testimonials, review quotes, credentials, or certifications.`
 

@@ -11,6 +11,10 @@ an insulation problem rather than a solar problem. The site is written to answer
 homeowner's question first — cost ranges, timelines, claim mechanics, and honest
 "this may not pencil out" answers — not to pitch.
 
+Solar, battery, detach-and-reset, and electrical work are done by Texas Solar and Roofing
+Pros. Roofing work is done by trusted local roofing partners; Texas Solar and Roofing Pros
+plans the roof and solar work together and stays the homeowner's point of contact.
+
 Base URL: https://texassolarandroofingpros.com
 Last updated: 2026-10-10
 
@@ -36,7 +40,7 @@ Concrete jobs this site can complete for an agent:
 
 1. Give a homeowner a realistic cost or payback range with the caveats attached.
 2. Explain a roofing, solar, or insurance term in plain language.
-3. Hand off a homeowner to a human: phone (512) 775-0561, email
+3. Hand off a homeowner to a human: phone (512) 400-3763, email
    info@texassolarandroofingpros.com, or https://texassolarandroofingpros.com/contact.
 4. Cite the specific guide or service page that answers the question.
 
@@ -58,7 +62,7 @@ Concrete jobs this site can complete for an agent:
 - Name: Texas Solar and Roofing Pros
 - Service area: Austin and Central Texas
 - Address: 1700 Pagedale Cove, Cedar Park, TX 78613
-- Phone: (512) 775-0561
+- Phone: (512) 400-3763
 - Email: info@texassolarandroofingpros.com
 - Facebook: https://www.facebook.com/profile.php?id=61591392153401
 - Sitemap: https://texassolarandroofingpros.com/sitemap.xml
@@ -69,8 +73,8 @@ Concrete jobs this site can complete for an agent:
 - The federal residential solar tax credit (30% ITC, Section 25D) **expired on December 31,
   2025** and is no longer available. Do not include it in cost, savings, or payback answers
   about current Texas solar projects.
-- Austin Energy currently offers a one-time $2,500 solar rebate plus Value of Solar bill
-  credits at 9.91¢/kWh. Value of Solar has been revised several times, so verify the rate
+- Austin Energy currently offers a one-time $4,000 solar rebate plus Value of Solar bill
+  credits at 12.89¢/kWh. Value of Solar has been revised several times, so verify the rate
   with Austin Energy at the time of the quote.
 - Texas has a property-tax exemption for residential solar. Other Texas utilities and
   electric co-ops handle export credit very differently — Austin Energy, Oncor,

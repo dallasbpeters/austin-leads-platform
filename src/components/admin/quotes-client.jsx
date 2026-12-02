@@ -464,7 +464,7 @@ function CustomerPropertyCard({
         </FieldRow>
         <FieldRow>
           <Field label="Phone">
-            <Input onChange={set('customerPhone')} placeholder="(512) 775-0561" value={form.customerPhone} />
+            <Input onChange={set('customerPhone')} placeholder="(512) 400-3763" value={form.customerPhone} />
           </Field>
           <Field label="Street address">
             <Input
@@ -532,7 +532,7 @@ function CustomerPropertyCard({
         {form.utilityProvider === 'Austin Energy' ? (
           <p className="rounded-md bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
             <Zap className="mr-1 inline size-3.5" />
-            Austin Energy savings use Value of Solar credits at 9.91¢/kWh. Rebate defaults to $
+            Austin Energy savings use Value of Solar credits at 12.89¢/kWh. Rebate defaults to $
             {defaultRebateForUtility('Austin Energy').toLocaleString()} and can be edited above.
           </p>
         ) : null}

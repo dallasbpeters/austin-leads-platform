@@ -23,8 +23,8 @@ describe('what the voice says', () => {
 
   it('turns the sign-off into a spoken call to action', () => {
     expect(
-      spokenLine({ type: 'signoff', headline: 'Free estimate · No pressure', sub: '(512) 775-0561' }),
-    ).toBe('Free estimate, No pressure. Call five one two, seven seven five, zero five six one.')
+      spokenLine({ type: 'signoff', headline: 'Free estimate · No pressure', sub: '(512) 400-3763' }),
+    ).toBe('Free estimate, No pressure. Call five one two, four zero zero, three seven six three.')
   })
 
   it('stays silent for an empty scene and ships the line with each render scene', () => {
@@ -45,7 +45,9 @@ describe('numbers the voice can say', () => {
   it('turns prices and phone numbers into words', () => {
     expect(spokenNumbers('Starting at $1,250')).toBe('Starting at one thousand two hundred fifty dollars')
     expect(spokenNumbers('$49.99 a month')).toBe('forty nine dollars and ninety nine cents a month')
-    expect(spokenNumbers('Call 512-775-0561')).toBe('Call five one two, seven seven five, zero five six one')
+    expect(spokenNumbers('Call 512-400-3763')).toBe(
+      'Call five one two, four zero zero, three seven six three',
+    )
     expect(spokenNumbers('Over 400 homes lit')).toBe('Over four hundred homes lit')
   })
 })
@@ -56,11 +58,11 @@ describe('reel caption and posting', () => {
     const caption = defaultCaption([
       { type: 'photo', headline: 'Your house. Lit.', sub: 'We hang it' },
       { type: 'offer', headline: 'Starting at', price: '$300' },
-      { type: 'signoff', sub: '(512) 775-0561', headline: 'Free estimate' },
+      { type: 'signoff', sub: '(512) 400-3763', headline: 'Free estimate' },
     ])
     expect(caption).toContain('Your house. Lit. We hang it.')
     expect(caption).toContain('Starting at $300.')
-    expect(caption).toContain('(512) 775-0561')
+    expect(caption).toContain('(512) 400-3763')
   })
 
   it('only posts videos from Vercel Blob', async () => {

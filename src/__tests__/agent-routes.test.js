@@ -47,7 +47,7 @@ describe('Markdown route', () => {
     const body = await response.text()
     expect(response.status).toBe(200)
     expect(body).toContain('Source: https://texassolarandroofingpros.com/about')
-    expect(body).toContain('(512) 775-0561')
+    expect(body).toContain('(512) 400-3763')
     expect(body).toContain('1700 Pagedale Cove, Cedar Park, TX 78613')
     expect(response.headers.get('link')).toBe('<https://texassolarandroofingpros.com/about>; rel="canonical"')
   })
@@ -117,7 +117,7 @@ describe('lightweight HTML route', () => {
     const organization = graph.find(
       (node) => Array.isArray(node['@type']) && node['@type'].includes('Organization'),
     )
-    expect(organization.telephone).toBe('(512) 775-0561')
+    expect(organization.telephone).toBe('(512) 400-3763')
     expect(organization.address.postalCode).toBe('78613')
     expect(html).toContain('<link rel="canonical" href="https://texassolarandroofingpros.com/">')
   })

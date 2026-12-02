@@ -545,7 +545,7 @@ function buildFullHeader(invoice, company, logo, inputs) {
             { style: s.brandTagline },
             ph(company.tagline, 'Professional installation in Austin and surrounding areas'),
           ),
-          ContactRow(Ornament({ size: 8, color: GOLD }), ph(company.phone, '(512) 775-0561')),
+          ContactRow(Ornament({ size: 8, color: GOLD }), ph(company.phone, '(512) 400-3763')),
           ContactRow(Ornament({ size: 8, color: RED }), ph(company.email, 'info@tx-christmaslights.com')),
           ContactRow(Ornament({ size: 8, color: GREEN }), ph(company.website, 'www.tx-christmaslights.com')),
         ),

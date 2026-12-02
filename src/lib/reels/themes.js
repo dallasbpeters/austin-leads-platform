@@ -28,7 +28,7 @@ export const THEMES = [
     downloadName: 'christmas-reel.mp4',
     sceneTypes: ['photo', 'offer', 'text', 'signoff', 'lights'],
     captionTags: '#ChristmasLights #TexasChristmasLights #CentralTexas #HolidayLights',
-    phone: '(512) 775-0561',
+    phone: '(512) 400-3763',
     /* The night shoot leads the photo picker for this theme. */
     ranksChristmasPhotosFirst: true,
   },

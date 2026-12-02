@@ -1404,7 +1404,7 @@ const ChristmasInvoicesClient = ({
                   <Input
                     id="customerPhone"
                     onChange={(event) => update('customerPhone', event.target.value)}
-                    placeholder="(512) 775-0561"
+                    placeholder="(512) 400-3763"
                     value={form.customerPhone}
                   />
                 </div>
