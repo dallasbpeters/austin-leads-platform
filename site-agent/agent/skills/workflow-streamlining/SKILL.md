@@ -22,6 +22,16 @@ Read the code before proposing anything. Paths are repo-relative.
 | Reviews | `docs/google-reviews-sync.md`, `src/app/api/google-reviews/` | Google Business Profile |
 | Field software decision | `docs/field-software-options.md`, `docs/jobber-vs-quoteiq.md` | — |
 
+## Look at the real data, in Zoho
+
+The code shows how a workflow is meant to work; Zoho shows how it actually goes. Before proposing a change, run:
+
+- `inspect_zoho_sheets`: the solar quotes and Christmas invoices workbooks. Look for columns nobody fills in (a step people skip), duplicate quote or invoice numbers (double entry), the same customer twice, status values that pile up and never move (a step with no owner), and the monthly rhythm (when the crunch hits).
+- `inspect_zoho_workdrive`: the customer folders. Near-duplicate folder names mean a customer got filed twice; empty folders and loose files mean the filing step is manual and gets skipped.
+- `inspect_zoho_crm`: Contacts, Leads, Deals. Missing lead sources mean you can't tell which marketing works; leads stuck in "Not contacted" mean speed-to-lead is slipping; duplicate people mean the site, Jobber, and CRM aren't sharing one record.
+
+These tools return counts and percentages only. Report them the same way. If a tool says it lacks access (for example the Zoho token has no CRM scope), report that as a finding: the business can't see that data from the site either.
+
 ## What to look for
 
 - **Double entry:** the same customer details typed into two systems (site lead → Jobber client → Zoho contact → quote). Propose one hand-off.

@@ -94,3 +94,24 @@ test('Almanac filter keeps only open tasks about this business', async () => {
     console.log(`Real Almanac export: ${fromFile.length} open site task(s): ${fromFile.map((t) => t.title).join(' | ')}`)
   }
 })
+
+test('data profile hides personal values and keeps aggregates', async () => {
+  const { profileRows, nearDuplicateNames } = await import('../agent/lib/data-profile.ts')
+  const rows = [
+    { 'Client Name': 'Ann Lee', Email: 'ann@x.com', Status: 'Sent', 'Quote Number': 'Q-1', 'Created At': '2026-10-02', Total: 18000 },
+    { 'Client Name': 'Ann Lee', Email: 'ANN@x.com ', Status: 'Sent', 'Quote Number': 'Q-1', 'Created At': '2026-10-09', Total: 21000 },
+    { 'Client Name': 'Bo Diaz', Email: '', Status: 'Sent', 'Quote Number': 'Q-2', 'Created At': '2026-11-01', Total: 9000 },
+    { 'Client Name': 'Cy Ray', Email: 'cy@x.com', Status: 'Paid', 'Quote Number': 'Q-3', 'Created At': '2026-11-03', Total: 12000 },
+  ]
+  const profile = profileRows(rows)
+  const json = JSON.stringify(profile)
+  for (const secret of ['Ann', 'ann@x.com', 'Bo Diaz', '18000']) assert.ok(!json.includes(secret), `${secret} leaked`)
+  const col = (name: string) => profile.columns.find((c) => c.column === name)!
+  assert.equal(col('Email').kind, 'personal (values hidden)')
+  assert.equal(col('Email').filledPct, 75)
+  assert.equal(col('Quote Number').duplicateValues, 1)
+  assert.deepEqual(col('Created At').byMonth, { '2026-10': 2, '2026-11': 2 })
+  assert.deepEqual(col('Status').values, { Sent: 3, '(other, fewer than 3 each)': 1 })
+  assert.equal(profile.duplicatePeople.byEmail, 1)
+  assert.equal(nearDuplicateNames(['Ann Lee', 'ann  lee', 'Bo Diaz']), 1)
+})

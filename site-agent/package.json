@@ -17,8 +17,9 @@
     "almanac:sync": "node scripts/sync-almanac-tasks.mjs"
   },
   "dependencies": {
-    "eve": "1.6.1",
     "ai": "^7.0.172",
+    "eve": "1.6.1",
+    "marked": "^18.4.0",
     "node-html-parser": "^9.0.7",
     "zod": "^4.6.7"
   },
