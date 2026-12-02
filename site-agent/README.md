@@ -10,7 +10,7 @@ An [eve](https://vercel.com/docs/frameworks/agents/eve) agent, deployed on Verce
 2. Runs PageSpeed Insights (mobile) and an on-page SEO/AEO audit on the homepage and the 3 key service pages, and compares with the last run.
 3. Audits about 10 more pages from the sitemap, rotating so the whole site is covered over about two weeks.
 4. Reads each page's real content and SEO fields from Sanity through Sanity Context.
-5. Reviews what it found with its skills: `seo-aeo-best-practices`, `ux-review`, `accessibility-review`, `brand-voice`, and on Mondays `workflow-streamlining`.
+5. Reviews what it found with its skills: `seo-aeo-best-practices`; UX with `ux-review`, `ux-heuristic-review`, `design-critique`, `interface-polish` and `dallas-design-rules`; accessibility with `accessibility-review` and `wcag-accessibility-audit`; words with `brand-voice`, `copywriting` and `ux-copy`; Sanity with `content-modeling-best-practices` and `sanity-best-practices`; on Mondays `workflow-streamlining`; and on the first run of the month `service-recommendations`.
 6. Proposes changes, capped per run:
    - at most **2 draft pull requests** (labeled `site-agent`, assigned to Dallas), and none while 3 are already waiting for review,
    - at most **4 unpublished Sanity drafts** of meta titles and descriptions (publish them in Studio to go live).
@@ -46,7 +46,7 @@ site-agent/
 │   ├── instructions.md       the job, facts, procedure, report format
 │   ├── connections/sanity.ts Sanity Context MCP (read-only content + schema)
 │   ├── tools/                site audits, PageSpeed, Zoho profiling, repo read, PRs, Sanity drafts, report
-│   ├── skills/               SEO/AEO, UX, accessibility, workflow, services, brand voice
+│   ├── skills/               SEO/AEO, UX, design, accessibility, copy, Sanity, workflow, services, brand voice
 │   ├── schedules/            Monday and Thursday run
 │   ├── hooks/                ends scheduled sessions when their turn settles
 │   └── lib/                  config, GitHub client, SEO parser, guardrails
