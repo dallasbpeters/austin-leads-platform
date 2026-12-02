@@ -10,14 +10,14 @@ export function emailStatus(): { ok: true } | { ok: false; reason: string } {
   return { ok: true }
 }
 
-const wrap = (inner: string, issueUrl: string) => `<!doctype html><html><body style="margin:0;background:#f9f7f4">
+const wrap = (inner: string, issueUrl?: string) => `<!doctype html><html><body style="margin:0;background:#f9f7f4">
 <div style="max-width:680px;margin:0 auto;padding:24px;font-family:Helvetica,Arial,sans-serif;color:#0f172a;line-height:1.5;font-size:15px">
 <p style="font-family:'JetBrains Mono',Menlo,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#62748e;margin:0 0 8px">TSRP site agent</p>
 ${inner}
-<p style="margin-top:28px"><a href="${issueUrl}" style="background:#de1017;color:#fff;padding:10px 16px;border-radius:.75rem;text-decoration:none;display:inline-block">Open the report on GitHub</a></p>
+${issueUrl ? `<p style="margin-top:28px"><a href="${issueUrl}" style="background:#de1017;color:#fff;padding:10px 16px;border-radius:.75rem;text-decoration:none;display:inline-block">Open the report on GitHub</a></p>` : ''}
 </div></body></html>`
 
-export async function sendReportEmail(subject: string, markdown: string, issueUrl: string): Promise<{ sent: boolean; reason?: string; id?: string }> {
+export async function sendReportEmail(subject: string, markdown: string, issueUrl?: string): Promise<{ sent: boolean; reason?: string; id?: string }> {
   const status = emailStatus()
   if (!status.ok) return { sent: false, reason: status.reason }
   const html = wrap(
@@ -35,7 +35,7 @@ export async function sendReportEmail(subject: string, markdown: string, issueUr
       to: config.email.to,
       subject,
       html,
-      text: `${markdown}\n\n${issueUrl}`,
+      text: issueUrl ? `${markdown}\n\n${issueUrl}` : markdown,
     }),
   })
   const payload = (await response.json().catch(() => ({}))) as { id?: string; message?: string }
