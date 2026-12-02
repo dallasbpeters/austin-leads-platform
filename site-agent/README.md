@@ -64,7 +64,7 @@ site-agent/
    - `PAGESPEED_API_KEY`: optional; the same key the site's PageSpeed tool uses.
    - `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (or `REPORT_EMAIL_FROM`), and `REPORT_EMAIL_TO`: report emails.
    - `ZOHO_*` and `CHRISTMAS_SHEET_*`: the same values the site uses. The refresh token needs read scopes for Sheet, WorkDrive, and (for the CRM tool) `ZohoCRM.modules.READ`.
-   - No model key: AI Gateway authenticates with the project's OIDC token. Usage bills to the Vercel team.
+   - `ANTHROPIC_API_KEY`: optional. When set, the agent calls Anthropic directly and bills that account. Without it, it uses AI Gateway (OIDC auth), which needs AI Gateway credits on the team.
 3. **Deploy:** `npx eve deploy`. Vercel creates the schedule `eve.site-improvement`.
 4. **Almanac tasks (optional):** connect a Vercel Blob store to the agent project, then on the Mac:
 
