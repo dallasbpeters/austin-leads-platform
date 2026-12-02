@@ -1,0 +1,31 @@
+{
+  "name": "tsrp-site-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "eve agent that reviews the Texas Solar and Roofing Pros site each week and opens draft PRs and Sanity drafts for human review.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "eve dev",
+    "build": "eve build",
+    "info": "eve info",
+    "deploy": "eve deploy",
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "almanac:sync": "node scripts/sync-almanac-tasks.mjs"
+  },
+  "dependencies": {
+    "ai": "^7.0.172",
+    "eve": "1.6.1",
+    "marked": "^18.4.0",
+    "node-html-parser": "^9.0.7",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@vercel/blob": "^2.9.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -46,6 +46,7 @@
     "oxlint.config.ts",
     "playwright.config.ts",
     "vitest.config.ts",
-    "src/e2e"
+    "src/e2e",
+    "site-agent"
   ]
 }

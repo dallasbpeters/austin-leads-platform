@@ -246,6 +246,7 @@ function normalizeTestimonialsSection(section) {
     title: section.title,
     body: section.body,
     reviews: Array.isArray(section.reviews) ? section.reviews : undefined,
+    glassBanner: section.glassBanner,
   })
 }
 
@@ -288,6 +289,8 @@ function normalizeCtaSection(section) {
     title: section.title,
     body: section.body,
     ctaLabel: section.ctaLabel,
+    ctaForm: section.ctaForm,
+    ctaHref: section.ctaHref,
     theme: section.theme,
     cloudVisibility: section.cloudVisibility,
     avatarEyebrow: section.avatarEyebrow || section.personLabel,
@@ -496,6 +499,7 @@ function normalizeEnergyChartSection(section) {
     chartSecondaryLabel: section.chartSecondaryLabel,
     chartUnitLabel: section.chartUnitLabel,
     chartLineUnitLabel: section.chartLineUnitLabel,
+    chartValuePrefix: section.chartValuePrefix,
     chartYAxisMax: section.chartYAxisMax,
     chartBarColor: section.chartBarColor,
     chartLineColor: section.chartLineColor,
