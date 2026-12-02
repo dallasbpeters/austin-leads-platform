@@ -11,12 +11,12 @@ export default defineAgent({
   // Set explicitly so builds don't need the model catalog.
   modelContextWindowTokens: 1_000_000,
   limits: {
-    // Runs twice a week. Cap each run near $5 so a runaway loop can't cost real money (about $45 a month at most).
-    // Direct Anthropic calls may not report cost, so the token caps are the backstop.
+    // Runs twice a week across four sites. Cap each run near $10 so a runaway loop can't cost real money
+    // (about $90 a month at most). Direct Anthropic calls may not report cost, so the token caps are the backstop.
     sessionUsage: ({ total }) =>
-      (total.costUsd ?? 0) >= 5 ||
-      total.inputTokens - total.cacheReadTokens >= 2_000_000 ||
-      total.outputTokens >= 150_000,
+      (total.costUsd ?? 0) >= 10 ||
+      total.inputTokens - total.cacheReadTokens >= 4_000_000 ||
+      total.outputTokens >= 250_000,
     sessionTimeoutMs: 6 * 60 * 60 * 1_000,
   },
 })

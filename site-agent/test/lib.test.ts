@@ -6,6 +6,7 @@ import { filterSiteTasks } from '../agent/lib/almanac.ts'
 import { addsTaxCreditMention, findBrandRuleHits } from '../agent/lib/brand-rules.ts'
 import { branchName, checkPath } from '../agent/lib/path-guard.ts'
 import { auditHtml } from '../agent/lib/seo-audit.ts'
+import { addedBannedPatterns, getSite, sameSite, SITES } from '../agent/lib/sites.ts'
 
 test('brand rules catch the expired federal tax credit and hype words', () => {
   assert.deepEqual(findBrandRuleHits('Plain, honest roofing in Austin.'), [])
@@ -114,4 +115,29 @@ test('data profile hides personal values and keeps aggregates', async () => {
   assert.deepEqual(col('Status').values, { Sent: 3, '(other, fewer than 3 each)': 1 })
   assert.equal(profile.duplicatePeople.byEmail, 1)
   assert.equal(nearDuplicateNames(['Ann Lee', 'ann  lee', 'Bo Diaz']), 1)
+})
+
+test('sites have unique ids, repos and URLs, and resolve by id', () => {
+  assert.equal(new Set(SITES.map((s) => s.id)).size, SITES.length)
+  assert.equal(new Set(SITES.map((s) => s.repo)).size, SITES.length)
+  assert.equal(getSite('tandra').url, 'https://www.tandra.me')
+  assert.throws(() => getSite('nope'))
+  assert.ok(sameSite(getSite('justice'), new URL('https://justice-peters.com/about')))
+  assert.ok(!sameSite(getSite('justice'), new URL('https://www.tandra.me/')))
+})
+
+test("each site's banned text is refused only when a change adds it", () => {
+  const tandra = getSite('tandra')
+  assert.deepEqual(addedBannedPatterns(tandra, '', 'Welcome to Birdcreek'), [])
+  assert.equal(addedBannedPatterns(tandra, '', 'Welcome to BirdCreek').length, 1)
+  assert.equal(addedBannedPatterns(tandra, "import { X } from 'lucide-react'", "import { Y } from 'lucide-react'").length, 0)
+  assert.equal(addedBannedPatterns(tandra, '', "import { Y } from 'lucide-react'").length, 1)
+  assert.deepEqual(addedBannedPatterns(getSite('tsrp'), '', 'BirdCreek'), [])
+})
+
+test('portfolio blocks database paths on top of the shared list', () => {
+  const portfolio = getSite('portfolio')
+  assert.notEqual(checkPath('api/db/client.ts', portfolio.extraBlockedPaths), null)
+  assert.notEqual(checkPath('supabase/migrations/001.sql'), null)
+  assert.equal(checkPath('src/components/Gallery.tsx', portfolio.extraBlockedPaths), null)
 })

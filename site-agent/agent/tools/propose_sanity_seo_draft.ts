@@ -9,7 +9,7 @@ const SYSTEM_FIELDS = new Set(['_rev', '_createdAt', '_updatedAt'])
 
 export default defineTool({
   description: [
-    "Save a better meta title and/or meta description on a Sanity page as an UNPUBLISHED DRAFT. Dallas or Kathy reviews it in Studio and publishes it; the live site does not change until then.",
+    "TSRP site only. Save a better meta title and/or meta description on a Sanity page as an UNPUBLISHED DRAFT. Dallas or Kathy reviews it in Studio and publishes it; the live site does not change until then.",
     'Only the `seo.title` and `seo.description` fields can be changed. Use the Sanity connection to find the document id first.',
     'Titles: 30-60 characters, lead with the service and the city. Descriptions: 70-160 characters, plain words, says what the homeowner gets.',
   ].join(' '),

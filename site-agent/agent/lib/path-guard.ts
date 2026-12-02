@@ -10,7 +10,7 @@ const BLOCKED: RegExp[] = [
   /^\.github\//u, // CI and workflows
   /^\.husky\//u,
   /^site-agent\//u, // the agent never edits itself
-  /^migrations\//u,
+  /(^|\/)migrations\//u,
   /^src\/lib\/db\//u,
   /^src\/lib\/auth\//u,
   /^src\/auth\.js$/u,
@@ -29,11 +29,11 @@ const BLOCKED: RegExp[] = [
 export const MAX_FILES_PER_PR = 12
 export const MAX_FILE_BYTES = 200_000
 
-export function checkPath(path: string): string | null {
+export function checkPath(path: string, extraBlocked: RegExp[] = []): string | null {
   const normalized = path.replace(/^\.?\/+/u, '')
   if (normalized.includes('..')) return 'Paths may not contain "..".'
   if (!normalized) return 'Empty path.'
-  const blocked = BLOCKED.find((pattern) => pattern.test(normalized))
+  const blocked = [...BLOCKED, ...extraBlocked].find((pattern) => pattern.test(normalized))
   return blocked ? `"${normalized}" is a protected path. Leave it for a person and mention it in the report.` : null
 }
 
