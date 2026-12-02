@@ -14,7 +14,7 @@ export default defineTool({
   label: { start: () => 'File the run report' },
   endsTurn: true,
   async execute({ title, body }) {
-    await ensureLabel(config.github.reportLabel, '5319e7', 'Weekly report from the site agent')
+    await ensureLabel(config.github.reportLabel, '5319e7', 'Run report from the site agent')
     const previous = await gh<Array<{ number: number }>>(
       repoPath(`/issues?state=open&labels=${config.github.reportLabel}&per_page=10`),
     )
