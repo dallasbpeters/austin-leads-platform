@@ -283,7 +283,7 @@ const texasSolarOrganization = {
   type: 'RoofingContractor',
   description:
     'Roofing, solar, storm-damage restoration, and home energy-efficiency work for homeowners in Austin and Central Texas. Honest cost ranges, free estimates, and no pressure.',
-  phone: '(512) 775-0561',
+  phone: '(512) 400-3763',
   email: 'info@texassolarandroofingpros.com',
   contactType: 'customer service',
   serviceArea: [
@@ -1753,7 +1753,7 @@ We may use trusted providers for hosting, analytics, CRM, email, form handling, 
               {
                 _type: 'span',
                 marks: [],
-                text: 'If you have questions about these Legal Terms, please contact us at Texas Solar and Roofing Pros, 1700 Pagedale Cove, Cedar Park, TX 78613, (512) 775-0561, info@texas-srp.com.',
+                text: 'If you have questions about these Legal Terms, please contact us at Texas Solar and Roofing Pros, 1700 Pagedale Cove, Cedar Park, TX 78613, (512) 400-3763, info@texas-srp.com.',
               },
             ],
           },
@@ -1797,14 +1797,14 @@ We may use trusted providers for hosting, analytics, CRM, email, form handling, 
         type: 'hero',
         eyebrow: 'Contact',
         title: 'Talk with a real person about your roof, your bill, or the last storm.',
-        body: 'Call (512) 775-0561 or email info@texassolarandroofingpros.com. We are based at 1700 Pagedale Cove, Cedar Park, TX 78613 and work with homeowners across Austin and Central Texas. Every estimate is free, and nobody will push you toward work your house does not need.',
+        body: 'Call (512) 400-3763 or email info@texassolarandroofingpros.com. We are based at 1700 Pagedale Cove, Cedar Park, TX 78613 and work with homeowners across Austin and Central Texas. Every estimate is free, and nobody will push you toward work your house does not need.',
         metrics: [
-          { label: 'Phone', value: '(512) 775-0561' },
+          { label: 'Phone', value: '(512) 400-3763' },
           { label: 'Email', value: 'info@texassolarandroofingpros.com' },
           { label: 'Estimate', value: 'Free, no commitment' },
         ],
         actions: [
-          { label: 'Call (512) 775-0561', href: 'tel:+15127750561', variant: 'default' },
+          { label: 'Call (512) 400-3763', href: 'tel:+15124003763', variant: 'default' },
           { label: 'Email us', href: 'mailto:info@texassolarandroofingpros.com', variant: 'secondary' },
         ],
       },
@@ -1812,7 +1812,7 @@ We may use trusted providers for hosting, analytics, CRM, email, form handling, 
         type: 'story',
         eyebrow: 'How to reach us',
         title: 'Phone, email, or the form. Pick whichever is easiest.',
-        body: `Phone: (512) 775-0561. Email: info@texassolarandroofingpros.com. Mailing address: Texas Solar and Roofing Pros, 1700 Pagedale Cove, Cedar Park, TX 78613.
+        body: `Phone: (512) 400-3763. Email: info@texassolarandroofingpros.com. Mailing address: Texas Solar and Roofing Pros, 1700 Pagedale Cove, Cedar Park, TX 78613.
 
 We serve homeowners in Austin, Cedar Park, Round Rock, Georgetown, Leander, Pflugerville, Kyle, San Marcos, Bastrop, and the surrounding Central Texas counties. If you are a little outside that area, ask anyway. We will tell you honestly whether we can help or who can.
 
@@ -1959,24 +1959,24 @@ We aim to reply to every call and email within one business day. During hail sea
           {
             question: 'Can I submit a lead or quote request programmatically?',
             answer:
-              'No. Homeowners reach us through the website form, by phone at (512) 775-0561, or by email at info@texassolarandroofingpros.com. Automated submissions are not supported.',
+              'No. Homeowners reach us through the website form, by phone at (512) 400-3763, or by email at info@texassolarandroofingpros.com. Automated submissions are not supported.',
           },
           {
             question: 'Who do I contact about crawling, licensing, or removal?',
             answer:
-              'Email info@texassolarandroofingpros.com. Texas Solar and Roofing Pros, 1700 Pagedale Cove, Cedar Park, TX 78613, (512) 775-0561.',
+              'Email info@texassolarandroofingpros.com. Texas Solar and Roofing Pros, 1700 Pagedale Cove, Cedar Park, TX 78613, (512) 400-3763.',
           },
           {
             question: 'Which facts change most often?',
             answer:
-              'Utility export rates and local rebates. Austin Energy currently offers a one-time $4,000 solar rebate plus Value of Solar bill credits at 9.91 cents per kWh; verify both with the utility at quote time. The federal residential solar tax credit expired December 31, 2025 and should not appear in current estimates.',
+              'Utility export rates and local rebates. Austin Energy currently offers a one-time $4,000 solar rebate plus Value of Solar bill credits at 12.89 cents per kWh; verify both with the utility at quote time. The federal residential solar tax credit expired December 31, 2025 and should not appear in current estimates.',
           },
         ],
       },
       {
         type: 'cta',
         title: 'Talk with the team',
-        body: 'Questions about the content or how it may be used? Call (512) 775-0561 or email info@texassolarandroofingpros.com.',
+        body: 'Questions about the content or how it may be used? Call (512) 400-3763 or email info@texassolarandroofingpros.com.',
         ctaLabel: 'Contact us',
       },
     ],

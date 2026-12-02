@@ -32,7 +32,7 @@ const site = {
 
 const identity = {
   name: 'Texas Solar and Roofing Pros',
-  phone: '(512) 775-0561',
+  phone: '(512) 400-3763',
   email: 'info@texassolarandroofingpros.com',
   serviceArea: ['Austin, Texas', 'Cedar Park, Texas'],
   address: {

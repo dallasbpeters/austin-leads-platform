@@ -38,13 +38,13 @@ describe('homepage Organization JSON-LD', () => {
   })
 
   it('carries telephone, email, and a contact point with a contact type', () => {
-    expect(organization.telephone).toBe('(512) 775-0561')
+    expect(organization.telephone).toBe('(512) 400-3763')
     expect(organization.email).toBe('info@texassolarandroofingpros.com')
     expect(organization.contactPoint).toStrictEqual([
       {
         '@type': 'ContactPoint',
         contactType: 'customer service',
-        telephone: '(512) 775-0561',
+        telephone: '(512) 400-3763',
         email: 'info@texassolarandroofingpros.com',
         areaServed: organization.areaServed,
         availableLanguage: 'en',
@@ -78,7 +78,7 @@ describe('organization identity merge', () => {
       ...site,
       organization: {
         name: 'Texas Solar & Roofing Pros',
-        phone: '(512) 775-0561',
+        phone: '(512) 400-3763',
         address: null,
         serviceArea: [],
       },

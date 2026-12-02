@@ -36,7 +36,7 @@ describe('llms.txt guidance', () => {
     expect(llms).toContain('## When to use this site')
     expect(llms).toContain('Concrete jobs this site can complete for an agent')
     expect(llms).toContain('Do not use this site for')
-    expect(llms).toContain('(512) 775-0561')
+    expect(llms).toContain('(512) 400-3763')
   })
 
   it('explains Markdown negotiation and the request contract', () => {
@@ -57,8 +57,8 @@ describe('llms.txt guidance', () => {
 
   it('still carries the incentive facts and never promotes the expired federal credit', () => {
     expect(llms).toContain('expired on December 31,\n  2025')
-    expect(llms).toContain('$2,500')
-    expect(llms).toContain('9.91¢/kWh')
+    expect(llms).toContain('$4,000')
+    expect(llms).toContain('12.89¢/kWh')
   })
 })
 
@@ -93,7 +93,7 @@ describe('developer resources page', () => {
   it('is honest that there is no API, SDK, or MCP server and shows contact details', () => {
     expect(text).toContain('There is no public API, SDK, or MCP server')
     expect(text).toContain('no Model Context Protocol server')
-    expect(text).toContain('(512) 775-0561')
+    expect(text).toContain('(512) 400-3763')
     expect(text).toContain('info@texassolarandroofingpros.com')
   })
 })
@@ -104,7 +104,7 @@ describe('contact page', () => {
 
   it('carries at least 500 characters of useful content with visible contact details', () => {
     expect(text.length).toBeGreaterThan(500)
-    expect(text).toContain('(512) 775-0561')
+    expect(text).toContain('(512) 400-3763')
     expect(text).toContain('info@texassolarandroofingpros.com')
     expect(text).toContain('1700 Pagedale Cove, Cedar Park, TX 78613')
   })

@@ -515,7 +515,7 @@ function buildHeader(quote, company, logo) {
         View,
         null,
         h(Text, { style: s.brandName }, company.name),
-        ContactRow('phone', ph(company.phone, '(512) 775-0561')),
+        ContactRow('phone', ph(company.phone, '(512) 400-3763')),
         ContactRow('mail', ph(company.email, 'info@texassolarandroofingpros.com')),
         ContactRow('globe', ph(company.website, 'www.texassolarandroofingpros.com')),
         h(Text, { style: s.tagline }, company.tagline),

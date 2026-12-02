@@ -6,7 +6,7 @@
  *
  * Incentives currently modeled:
  *  - Per-utility one-time rebate (defaults below; override per quote via utilityRebate)
- *  - Austin Energy Value of Solar (VoS) bill credits at 9.91¢/kWh on all
+ *  - Austin Energy Value of Solar (VoS) bill credits at 12.89¢/kWh on all
  *    solar production (customer is billed for full consumption at retail,
  *    credited for all production at the VoS rate)
  *  - Other utilities: savings from self-consumed solar at the retail rate,
@@ -14,7 +14,7 @@
  */
 
 export const AUSTIN_ENERGY_REBATE = 4000
-export const VALUE_OF_SOLAR_RATE = 0.0991 // $/kWh
+export const VALUE_OF_SOLAR_RATE = 0.1289 // $/kWh
 export const DEFAULT_UTILITY_RATE = 0.12 // $/kWh retail
 export const DEFAULT_RATE_ESCALATION = 0.04 // 4%/yr energy cost increase
 export const DEFAULT_YIELD_KWH_PER_KW = 1350 // Austin-area annual yield per kW DC

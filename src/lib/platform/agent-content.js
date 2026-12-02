@@ -419,7 +419,7 @@ export function formatPostalAddress(address) {
   return [toText(address.streetAddress), localityLine].filter(Boolean).join(', ')
 }
 
-/** `(512) 775-0561` → `tel:+15127750561`; numbers that already carry a country code are kept. */
+/** `(512) 400-3763` → `tel:+15124003763`; numbers that already carry a country code are kept. */
 function toTelHref(phone) {
   const digits = String(phone || '').replaceAll(/\D/g, '')
   if (!digits) {
