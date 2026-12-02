@@ -2,11 +2,12 @@ import { defineTool } from 'eve/tools'
 import { z } from 'zod'
 
 import { config } from '../lib/config.ts'
+import { sendReportEmail } from '../lib/email.ts'
 import { ensureLabel, gh, repoPath } from '../lib/github.ts'
 
 export default defineTool({
   description:
-    "File this run's report as a GitHub issue for Dallas: scores and trends, the PRs and Sanity drafts made this run, ideas that need a person, workflow streamlining proposals, and suggested Almanac tasks. Call it once, at the end of a scheduled run. It closes the previous open report so only the latest one is open.",
+    "File this run's report as a GitHub issue for Dallas and email it to him: scores and trends, the PRs and Sanity drafts made this run, ideas that need a person, workflow streamlining proposals, and suggested Almanac tasks. Call it once, at the end of a scheduled run. It closes the previous open report so only the latest one is open.",
   inputSchema: z.object({
     title: z.string().min(8).max(100).describe('e.g. "Site report, week of Dec 7: 2 PRs, 3 SEO drafts"'),
     body: z.string().min(100).describe('Markdown report following the report format in the instructions.'),
@@ -35,6 +36,8 @@ export default defineTool({
         // best effort
       }
     }
-    return { filed: true, url: issue.html_url, number: issue.number, closedPrevious: previous.map((p) => p.number) }
+    // GitHub doesn't notify you about issues filed with your own token, so email the report too.
+    const email = await sendReportEmail(title, body, issue.html_url).catch((error: Error) => ({ sent: false, reason: error.message }))
+    return { filed: true, url: issue.html_url, number: issue.number, closedPrevious: previous.map((p) => p.number), email }
   },
 })

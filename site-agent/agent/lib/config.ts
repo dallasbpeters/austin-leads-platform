@@ -37,6 +37,34 @@ export const config = {
 
   pagespeedKey: env('PAGESPEED_API_KEY') ?? env('GOOGLE_PAGESPEED_API_KEY'),
 
+  /** Report emails go out through Resend, the same account the site uses for lead emails. */
+  email: {
+    resendKey: env('RESEND_API_KEY'),
+    from: env('REPORT_EMAIL_FROM') ?? env('RESEND_FROM_EMAIL'),
+    fromName: env('REPORT_EMAIL_FROM_NAME') ?? 'TSRP Site Agent',
+    to: env('REPORT_EMAIL_TO')?.split(',').map((a) => a.trim()).filter(Boolean) ?? [],
+  },
+
+  /** Zoho, read-only. Same self-client credentials and resource ids the site uses. */
+  zoho: {
+    clientId: env('ZOHO_CLIENT_ID'),
+    clientSecret: env('ZOHO_CLIENT_SECRET'),
+    refreshToken: env('ZOHO_REFRESH_TOKEN'),
+    accountsUrl: (env('ZOHO_ACCOUNTS_URL') ?? 'https://accounts.zoho.com').replace(/\/$/u, ''),
+    apiDomain: (env('ZOHO_API_DOMAIN') ?? 'https://www.zohoapis.com').replace(/\/$/u, ''),
+    sheetApiUrl: (env('ZOHO_SHEET_API_URL') ?? 'https://sheet.zoho.com').replace(/\/$/u, ''),
+    workdriveApiUrl: (env('ZOHO_WORKDRIVE_API_URL') ?? 'https://www.zohoapis.com/workdrive').replace(/\/$/u, ''),
+    workdriveParentFolderId: env('ZOHO_WORKDRIVE_PARENT_FOLDER_ID'),
+    sheets: [
+      { label: 'Solar quotes', resourceId: env('ZOHO_SHEET_RESOURCE_ID'), worksheet: env('ZOHO_SHEET_WORKSHEET_NAME') ?? 'Quotes' },
+      {
+        label: 'Christmas invoices',
+        resourceId: env('CHRISTMAS_SHEET_RESOURCE_ID') ?? env('ZOHO_SHEET_RESOURCE_ID'),
+        worksheet: env('CHRISTMAS_SHEET_WORKSHEET_NAME') ?? 'Christmas Invoices',
+      },
+    ],
+  },
+
   almanac: {
     url: env('ALMANAC_TASKS_URL'),
     token: env('ALMANAC_TASKS_TOKEN'),
