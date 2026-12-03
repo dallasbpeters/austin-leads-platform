@@ -78,6 +78,12 @@ const nextConfig = {
   turbopack: {
     root: PROJECT_ROOT,
   },
+  /* The embedded Studio at /studio runs in the browser, where Next.js only
+   * inlines NEXT_PUBLIC_* vars. Inline the Agent schema id (not a secret). */
+  env: {
+    SANITY_STUDIO_AGENT_SCHEMA_ID:
+      process.env.SANITY_STUDIO_AGENT_SCHEMA_ID || process.env.SANITY_AGENT_SCHEMA_ID || '',
+  },
   experimental: {
     /* Rewrites `import { X } from 'pkg'` to the deep path, so barrel files do
      * not drag their whole package into the bundle. */
