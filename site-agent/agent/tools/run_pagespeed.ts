@@ -2,6 +2,7 @@ import { defineTool } from 'eve/tools'
 import { z } from 'zod'
 
 import { config } from '../lib/config.ts'
+import { getSite, SITE_IDS } from '../lib/sites.ts'
 
 type Audit = {
   id: string
@@ -13,14 +14,15 @@ type Audit = {
 
 export default defineTool({
   description:
-    'Run Google PageSpeed Insights (Lighthouse) on one page of the site. Returns performance, accessibility, best-practices and SEO scores, Core Web Vitals (lab and, when Google has it, real-user field data), and the biggest opportunities. Mobile by default, because most homeowners browse on phones.',
+    'Run Google PageSpeed Insights (Lighthouse) on one page of a site. Returns performance, accessibility, best-practices and SEO scores, Core Web Vitals (lab and, when Google has it, real-user field data), and the biggest opportunities. Mobile by default, because most visitors browse on phones.',
   inputSchema: z.object({
+    site: z.enum(SITE_IDS).describe('Which site: tsrp, tandra, justice, or portfolio.'),
     path: z.string().min(1).describe('Path on the site, such as "/".'),
     strategy: z.enum(['mobile', 'desktop']).default('mobile'),
   }),
-  label: { start: ({ path, strategy }) => `PageSpeed ${strategy} for ${path}` },
-  async execute({ path, strategy }) {
-    const target = new URL(path, config.siteUrl).toString()
+  label: { start: ({ site, path, strategy }) => `PageSpeed ${strategy} for ${site}:${path}` },
+  async execute({ site: siteId, path, strategy }) {
+    const target = new URL(path, getSite(siteId).url).toString()
     const api = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed')
     api.searchParams.set('url', target)
     api.searchParams.set('strategy', strategy)

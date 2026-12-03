@@ -1,6 +1,15 @@
-# TSRP site agent
+# Site agent
 
-An [eve](https://vercel.com/docs/frameworks/agents/eve) agent, deployed on Vercel, that reviews the Texas Solar and Roofing Pros site twice a week and proposes improvements for a person to approve. It never changes the live site.
+An [eve](https://vercel.com/docs/frameworks/agents/eve) agent, deployed on Vercel, that reviews four sites twice a week and proposes improvements for a person to approve. It never changes a live site.
+
+| id | Site | Repo | CMS |
+| --- | --- | --- | --- |
+| `tsrp` | www.texassolarandroofingpros.com | dallasbpeters/austin-leads-platform (public) | Sanity `xuhfhjna` |
+| `tandra` | www.tandra.me | dallasbpeters/tandra-peters-consulting (public) | Sanity `7irm699i` |
+| `justice` | www.justice-peters.com | dallasbpeters/justice-website (private) | Sanity `7gfy8f7f` |
+| `portfolio` | dallaspeters.com (site key `dallas-images`) | Dallas-Peters-Design-Co/photo-portfolio (private) | none |
+
+Each site's URL, repo, rules, banned text, protected paths and PR limits live in `agent/lib/sites.ts`. To add a site, add an entry there and give the GitHub token access to its repo.
 
 ## What it does
 
@@ -12,9 +21,9 @@ An [eve](https://vercel.com/docs/frameworks/agents/eve) agent, deployed on Verce
 4. Reads each page's real content and SEO fields from Sanity through Sanity Context.
 5. Reviews what it found with its skills: `seo-aeo-best-practices`; UX with `ux-review`, `ux-heuristic-review`, `design-critique`, `interface-polish` and `dallas-design-rules`; accessibility with `accessibility-review` and `wcag-accessibility-audit`; words with `brand-voice`, `copywriting` and `ux-copy`; Sanity with `content-modeling-best-practices` and `sanity-best-practices`; on Mondays `workflow-streamlining`; and on the first run of the month `service-recommendations`.
 6. Proposes changes, capped per run:
-   - at most **2 draft pull requests** (labeled `site-agent`, assigned to Dallas), and none while 3 are already waiting for review,
+   - at most **2 draft pull requests** on TSRP and **1** on each other site (labeled `site-agent`, assigned to Dallas), and none on a site while its limit is already waiting for review (3 on TSRP, 2 elsewhere),
    - at most **4 unpublished Sanity drafts** of meta titles and descriptions (publish them in Studio to go live).
-7. Files a **report issue** (labeled `site-agent-report`) with scores, regressions, what it did, what needs a person, streamlining ideas, services worth considering, and suggested Almanac tasks, and **emails it** to `REPORT_EMAIL_TO` through Resend. GitHub doesn't notify you about issues filed with your own token, so the email is the notification. Each new report closes the previous one.
+7. Files a **report issue** (labeled `site-agent-report`) in **each site's own repo**, so a private site's findings stay private, and **emails one combined report** to `REPORT_EMAIL_TO` through Resend. The email goes out even if GitHub refuses an issue. GitHub doesn't notify you about issues filed with your own token, so the email is the notification. Each new report closes that repo's previous one.
 
 On Mondays it also profiles **Zoho** (quotes and Christmas invoices sheets, WorkDrive customer folders, CRM contacts, leads and deals) for workflow problems: skipped steps, double entry, duplicate customers, stuck statuses. These tools are read-only and return counts and percentages, never names, contacts, or amounts. On the first run of each month it suggests up to 3 outside services, each tied to evidence.
 
@@ -29,13 +38,13 @@ These are enforced in code, not just asked of the model:
 | Code changes only as **draft PRs** on `site-agent/*` branches; never pushes to `main` | `tools/open_pull_request.ts` |
 | Refuses protected paths: env files, secrets, `.github/`, auth, `src/lib/db/`, migrations, `package.json` and lockfiles, `next.config.mjs`, binary assets, and `site-agent/` itself | `lib/path-guard.ts` |
 | Stops opening PRs while 3 of its PRs wait for review (`SITE_AGENT_MAX_OPEN_PRS`) | `tools/open_pull_request.ts` |
-| Refuses any change that **adds** a federal solar tax credit mention | `lib/brand-rules.ts` |
+| Refuses any TSRP change that **adds** a federal solar tax credit mention, and any change that adds a site's banned text ("BirdCreek" or lucide icons on Tandra's site) | `lib/brand-rules.ts`, `lib/sites.ts` |
 | Zoho access is read-only in code, and results are aggregates with personal columns hidden | `lib/zoho.ts`, `lib/data-profile.ts` |
 | Sanity writes only to `drafts.*`, and only `seo.title` / `seo.description`, with length and brand-rule checks | `tools/propose_sanity_seo_draft.ts` |
-| Spend cap: a run stops at $5 of model cost or 2M new input tokens (about $45 a month at most) | `agent.ts` |
+| Spend cap: a run stops at $10 of model cost, 4M new input tokens or 250k output tokens (about $90 a month at most) | `agent.ts` |
 | HTTP API rejects anonymous callers in production (eve's default `vercelOidc` policy) | eve default channel |
 
-The repo is public, so the agent's PRs and reports are public. Its instructions forbid customer details, lead volumes, revenue, and private task notes in either.
+The TSRP and Tandra repos are public, so the agent's PRs and report issues there are public. Its instructions forbid customer details, lead volumes, revenue, private task notes, and one site's findings in another site's report.
 
 ## Layout
 
@@ -58,7 +67,9 @@ site-agent/
 
 1. **Create the Vercel project.** From this folder: `npx eve link` (create a new project, for example `tsrp-site-agent`), or import the repo in Vercel with **Root Directory** set to `site-agent`. It is separate from the site's own project, so a bad agent deploy can't affect the site.
 2. **Add environment variables** to that project from `.env.example`:
-   - `GITHUB_TOKEN`: a fine-grained token for `dallasbpeters/austin-leads-platform` only, with Contents, Pull requests, and Issues set to read/write.
+   - `GITHUB_TOKEN`: a fine-grained token owned by `dallasbpeters` for `austin-leads-platform`, `tandra-peters-consulting` and `justice-website`, with Contents, Pull requests, and Issues set to read/write.
+   - `GITHUB_TOKEN_DPDC`: a second fine-grained token with **Resource owner** `Dallas-Peters-Design-Co`, for `photo-portfolio` only, with the same three permissions. A fine-grained token can only reach one owner's repos.
+   - `SANITY_TANDRA_READ_TOKEN`, `SANITY_JUSTICE_READ_TOKEN`: optional Viewer tokens, only needed if those datasets are private.
    - `SANITY_CONTEXT_MCP_URL` and `SANITY_CONTEXT_ORG_TOKEN`: the same values the site uses for `POST /api/chat`.
    - `SANITY_API_WRITE_TOKEN`: an Editor token, used only to save unpublished SEO drafts.
    - `PAGESPEED_API_KEY`: optional; the same key the site's PageSpeed tool uses.

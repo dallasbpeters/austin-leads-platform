@@ -41,7 +41,7 @@ export const config = {
   email: {
     resendKey: env('RESEND_API_KEY'),
     from: env('REPORT_EMAIL_FROM') ?? env('RESEND_FROM_EMAIL'),
-    fromName: env('REPORT_EMAIL_FROM_NAME') ?? 'TSRP Site Agent',
+    fromName: env('REPORT_EMAIL_FROM_NAME') ?? 'Site Agent',
     to: env('REPORT_EMAIL_TO')?.split(',').map((a) => a.trim()).filter(Boolean) ?? [],
   },
 
@@ -71,4 +71,4 @@ export const config = {
   },
 }
 
-export const USER_AGENT = 'TSRP-SiteAgent/1.0 (+https://www.texassolarandroofingpros.com)'
+export const USER_AGENT = 'SiteAgent/1.0 (site review bot)'
