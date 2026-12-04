@@ -153,6 +153,7 @@ export async function createDraftQuoteFromEstimate({ fullRoof, panelCount, ...es
       quoteId: quote.id,
       quoteNumber: quote.quoteNumber,
       image: Boolean(layoutImage),
+      inputs,
     }
   } catch (error) {
     console.error('[estimate-quote] draft quote failed', error)
