@@ -13,12 +13,20 @@ const SETTINGS_PATH = '/christmas/invoices/settings'
 const ACCOUNT_QUERY = `query { account { id name } }`
 
 export async function GET(request) {
+  const url = new URL(request.url)
+
+  /*
+   * A Connect click in Jobber's App Marketplace lands here directly. The
+   * admin may not be signed in yet, so send them to sign-in and back here
+   * with the same code instead of failing with a bare 401.
+   */
   const session = await safeAuth()
   if (!session?.user) {
-    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    const signIn = new URL('/sign-in', url.origin)
+    signIn.searchParams.set('callbackUrl', `${url.pathname}${url.search}`)
+    return NextResponse.redirect(signIn)
   }
 
-  const url = new URL(request.url)
   const code = url.searchParams.get('code')
   const state = url.searchParams.get('state')
   const expectedState = request.cookies.get(STATE_COOKIE)?.value
@@ -33,7 +41,16 @@ export async function GET(request) {
     return response
   }
 
-  if (!code || !state || !expectedState || state !== expectedState) {
+  /*
+   * Two ways in:
+   *  - From our "Connect to Jobber" button: we set a state cookie, so the
+   *    returned state must match it.
+   *  - From Jobber's App Marketplace: Jobber starts the flow, so there is no
+   *    state and no cookie. Accept it only for a signed-in admin (checked above).
+   */
+  const startedByMarketplace = !state && !expectedState
+  const stateIsValid = startedByMarketplace || (state && expectedState && state === expectedState)
+  if (!code || !stateIsValid) {
     return redirectWith({ jobber_error: 'Invalid or expired Jobber connection attempt. Try again.' })
   }
 

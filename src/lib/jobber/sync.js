@@ -136,7 +136,7 @@ async function createJobberClient(invoice, inputs) {
   return data.clientCreate.client.id
 }
 
-async function findOrCreateJobberClient(invoice, inputs) {
+export async function findOrCreateJobberClient(invoice, inputs) {
   const email = invoice.customerEmail || inputs.customerEmail
   const existingId = await findExistingJobberClient(email)
   if (existingId) {

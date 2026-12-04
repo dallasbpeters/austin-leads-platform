@@ -1,5 +1,6 @@
 import { after, NextResponse } from 'next/server'
 
+import { sendEstimateToJobber } from '@/lib/jobber/estimate'
 import { createLeadSubmission, ensureLeadSubmissionsTable, hasLeadDatabase } from '@/lib/leads/db'
 import { createDraftQuoteFromEstimate } from '@/lib/quotes/from-estimate'
 import { isInTexas, placeLocation, roofAt } from '@/lib/solar-fit/google'
@@ -160,7 +161,14 @@ export async function POST(request) {
       panelCount,
       leadId,
     })
-    console.info('Solar fit draft quote.', { leadId, ...quote })
+    const { inputs, ...quoteSummary } = quote
+    console.info('Solar fit draft quote.', { leadId, ...quoteSummary })
+
+    // The same estimate goes to Jobber as a draft Quote, so the team can work it there.
+    if (inputs) {
+      const jobber = await sendEstimateToJobber({ inputs, leadId })
+      console.info('Solar fit Jobber quote.', { leadId, ...jobber })
+    }
   })
 
   return NextResponse.json({ ok: true, qualifies: result.qualifies })
