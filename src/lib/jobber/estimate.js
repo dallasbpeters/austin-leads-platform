@@ -13,9 +13,10 @@ import { findOrCreateJobberClient } from './sync.js'
  *   2. Use the client's property at this address, or make one.
  *   3. Make the Quote with the estimate's line items.
  *
- * The quoteCreate / propertyCreate shapes follow Jobber's public examples.
- * Check them against the live API the first time this runs (see the log line
- * "Solar fit Jobber quote." in the solar-fit route).
+ * The quoteCreate, propertyCreate and clientProperties shapes were checked
+ * against the live schema (API version 2026-05-12) on 2026-12-04, using
+ * introspection (a read-only query of the schema). Not yet run end to end:
+ * look for the log line "Solar fit Jobber quote." in the solar-fit route.
  */
 
 const CLIENT_PROPERTIES_QUERY = `
