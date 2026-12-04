@@ -17,6 +17,15 @@ ${inner}
 ${issueUrl ? `<p style="margin-top:28px"><a href="${issueUrl}" style="background:#de1017;color:#fff;padding:10px 16px;border-radius:.75rem;text-decoration:none;display:inline-block">Open the report on GitHub</a></p>` : ''}
 </div></body></html>`
 
+/**
+ * The sender as Resend wants it. RESEND_FROM_EMAIL is often already
+ * "Name <address>" (the site writes it that way); wrapping that again as
+ * "Site Agent <Name <address>>" is refused with a 422, so it is used as is.
+ */
+export function senderOf(from: string, name: string): string {
+  return from.includes('<') ? from.trim() : `${name} <${from.trim()}>`
+}
+
 export async function sendReportEmail(subject: string, markdown: string, issueUrl?: string): Promise<{ sent: boolean; reason?: string; id?: string }> {
   const status = emailStatus()
   if (!status.ok) return { sent: false, reason: status.reason }
@@ -31,7 +40,7 @@ export async function sendReportEmail(subject: string, markdown: string, issueUr
     method: 'POST',
     headers: { Authorization: `Bearer ${config.email.resendKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: `${config.email.fromName} <${config.email.from}>`,
+      from: senderOf(config.email.from ?? '', config.email.fromName),
       to: config.email.to,
       subject,
       html,

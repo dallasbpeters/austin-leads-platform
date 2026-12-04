@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { test } from 'node:test'
 
 import { filterSiteTasks } from '../agent/lib/almanac.ts'
+import { senderOf } from '../agent/lib/email.ts'
 import { addsTaxCreditMention, findBrandRuleHits } from '../agent/lib/brand-rules.ts'
 import { branchName, checkPath } from '../agent/lib/path-guard.ts'
 import { auditHtml } from '../agent/lib/seo-audit.ts'
@@ -140,4 +141,10 @@ test('portfolio blocks database paths on top of the shared list', () => {
   assert.notEqual(checkPath('api/db/client.ts', portfolio.extraBlockedPaths), null)
   assert.notEqual(checkPath('supabase/migrations/001.sql'), null)
   assert.equal(checkPath('src/components/Gallery.tsx', portfolio.extraBlockedPaths), null)
+})
+
+test('the report sender is never wrapped twice (Resend refuses "A <B <c@d>>")', () => {
+  assert.equal(senderOf('info@example.com', 'Site Agent'), 'Site Agent <info@example.com>')
+  assert.equal(senderOf('Texas Solar <info@example.com>', 'Site Agent'), 'Texas Solar <info@example.com>')
+  assert.equal(senderOf(' info@example.com ', 'Site Agent'), 'Site Agent <info@example.com>')
 })
