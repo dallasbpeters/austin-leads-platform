@@ -7,6 +7,7 @@ import { portableTextToPlainText } from '@/lib/sanity/portableText'
 import { getSanityServerClient, sanityWriteClient } from '@/sanity/client'
 
 import { pages, sites } from './fixtures'
+import { REDIRECTED_GUIDE_SLUGS } from './guide-redirects'
 import { hasImageSource } from './imageSource'
 import { defaultLaunchChecklist } from './launchChecklist'
 
@@ -2310,7 +2311,7 @@ export const getSitemapEntriesForSite = async (site) => {
       const deduped = new Map()
 
       for (const entry of entries) {
-        if (!entry?.slug && entry?.slug !== '') {
+        if ((!entry?.slug && entry?.slug !== '') || REDIRECTED_GUIDE_SLUGS.has(entry.slug)) {
           continue
         }
 
