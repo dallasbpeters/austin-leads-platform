@@ -21,11 +21,9 @@ describe(tiktokUsername, () => {
 })
 
 describe(TikTokProfile, () => {
-  it('renders TikTok’s creator embed with a link fallback', () => {
+  it('renders TikTok’s profile frame', () => {
     const html = renderToStaticMarkup(<TikTokProfile value={{ username: '@texas.solar.and.ro' }} />)
-    expect(html).toContain('data-embed-type="creator"')
-    expect(html).toContain('data-unique-id="texas.solar.and.ro"')
-    expect(html).toContain('href="https://www.tiktok.com/@texas.solar.and.ro?refer=creator_embed"')
+    expect(html).toContain('src="https://www.tiktok.com/embed/@texas.solar.and.ro"')
   })
 
   it('shows nothing without a valid username', () => {
