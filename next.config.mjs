@@ -1,6 +1,8 @@
 import createBundleAnalyzerPlugin from '@next/bundle-analyzer'
 import createVercelToolbarPlugin from '@vercel/toolbar/plugins/next'
 
+import { GUIDE_REDIRECTS } from './src/lib/platform/guide-redirects.js'
+
 const PROJECT_ROOT = import.meta.dirname
 
 const sanityProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'xuhfhjna'
@@ -226,6 +228,12 @@ const nextConfig = {
     ]
   },
   async redirects() {
+    const guideRedirects = GUIDE_REDIRECTS.map(({ from, to }) => ({
+      source: from,
+      destination: to,
+      permanent: true,
+    }))
+
     try {
       const redirectRules = await getSanityRedirects()
 
@@ -240,9 +248,9 @@ const nextConfig = {
         rule.missing.push({ type: 'header', key: 'access-control-request-method' })
       }
 
-      return redirectRules
+      return [...guideRedirects, ...redirectRules]
     } catch {
-      return []
+      return guideRedirects
     }
   },
 }

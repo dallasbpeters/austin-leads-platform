@@ -968,7 +968,7 @@ export const pages = [
     slug: 'roofing',
     title: 'Roofing',
     description:
-      'Roofing services for homeowners across Austin and Central Texas, including inspections, repairs, replacement, storm restoration, and insurance-related roof work.',
+      'Roofing for homeowners across Austin and Central Texas: inspections, repairs, replacement, storm restoration, and insurance claim help.',
     pageType: 'servicePage',
     templateLevel: 'hero',
     sections: [

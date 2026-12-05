@@ -410,7 +410,7 @@ export const solarGuides = [
   {
     id: 'guide-texas-solar-incentives',
     number: '03',
-    slug: 'texas-solar-incentives-and-tax-credits',
+    slug: 'texas-solar-incentives',
     icon: 'Percentage',
     relatedServices: ['solar-and-battery-installations'],
     title: 'Solar Incentives in Texas',
@@ -746,6 +746,7 @@ export const solarGuides = [
     icon: 'Thunderstorm',
     relatedServices: ['storm-damage-restoration', 'hail-and-wind-damage-roof-inspection'],
     title: 'Texas Storm Damage: Roof Inspection and Insurance Claims',
+    seoTitle: 'Roof Storm Damage and Insurance Claims in Texas',
     cardCopy:
       'Hail and wind response in Texas: what to document, how claims timelines work, and how to avoid preventable delays.',
     description:
@@ -932,10 +933,11 @@ export const solarGuides = [
     icon: 'HomeSimple',
     relatedServices: ['shingle-roofing', 'metal-roofing', 'hail-and-wind-damage-roof-inspection'],
     title: 'When Does a Texas Roof Actually Need Replacing',
+    seoTitle: 'When to Replace Your Texas Roof',
     cardCopy:
       'Age, material life, damage signs, and the honest conversation about whether to repair, replace, or plan ahead.',
     description:
-      'A homeowner guide to knowing when a Texas roof needs replacing — age expectations by material, visible warning signs, and how to evaluate repair vs. replacement before it becomes an emergency.',
+      'When a Texas roof needs replacing: how long each material lasts, the warning signs to look for, and how to weigh repair against replacement.',
     image: createStaticHeroImage({
       alt: 'Close-up of aged asphalt shingles on a Texas residential roof',
       color: '#8a5b45',
@@ -1575,6 +1577,8 @@ export function getSolarGuidePages(siteSlug = 'texas-solar-and-roofing-pros') {
     slug: `guides/${guide.slug}`,
     title: guide.title,
     description: guide.description,
+    // Shorter search-result title when the on-page title runs long.
+    ...(guide.seoTitle ? { seo: { title: guide.seoTitle } } : {}),
     pageType: 'post',
     templateLevel: 'hero',
     sections: guide.sections,
