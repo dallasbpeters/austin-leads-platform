@@ -2,6 +2,7 @@ import { PortableText } from '@portabletext/react'
 
 import { InstagramPost } from '@/components/instagram-posts'
 import { TikTokPost } from '@/components/tiktok-posts'
+import { TikTokProfile } from '@/components/tiktok-profile'
 import { portableTextToPlainText } from '@/lib/sanity/portableText'
 import { cn } from '@/lib/utils'
 
@@ -54,6 +55,7 @@ const portableTextComponents = {
     // over functions (renderNode) that cannot cross from a server component.
     instagramPost: ({ value }) => <InstagramPost value={value} />,
     tiktokPost: ({ value }) => <TikTokPost value={value} />,
+    tiktokProfile: ({ value }) => <TikTokProfile value={value} />,
     embedGrid: ({ value }) => (
       <div className="embed-grid">
         {value.posts.map((post) => (

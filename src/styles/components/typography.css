@@ -267,6 +267,17 @@
   max-width: none;
 }
 
+.tiktok-profile {
+  max-width: 48.75rem;
+  min-height: 30rem;
+}
+
+.tiktok-profile .tiktok-embed {
+  min-width: 18rem;
+  max-width: 48.75rem;
+  margin: 0;
+}
+
 .tiktok-post__frame {
   display: block;
   width: 100%;

@@ -3,7 +3,7 @@ import { BlockContentIcon } from '@sanity/icons/BlockContent'
 import { CircleIcon } from '@sanity/icons/Circle'
 import { defineArrayMember, defineField } from 'sanity'
 
-import { TIKTOK_VIDEO_URL } from '../../lib/platform/tiktok'
+import { TIKTOK_VIDEO_URL, tiktokUsername } from '../../lib/platform/tiktok'
 import { formulaSyntaxError } from '../../lib/solar-fit/formula'
 import ChartPointsJsonInput from '../components/chart-points-json-input'
 import { FormulaInput, FormulaKeyInput, SolarFitSectionInput } from '../components/solar-fit-inputs'
@@ -195,6 +195,7 @@ const portableTextSimpleType = {
     // Instagram post or reel, from sanity-plugin-sgntech-instagram-embed (see sanity.config.js).
     { type: 'instagramPost' },
     { type: 'tiktokPost' },
+    { type: 'tiktokProfile' },
   ],
 }
 
@@ -222,6 +223,37 @@ const tiktokPostType = {
   preview: {
     select: { url: 'url' },
     prepare: ({ url }) => ({ title: 'TikTok post', subtitle: url || 'No link yet' }),
+  },
+}
+
+/*
+ * A TikTok account's newest videos in rich text (tiktok-profile.jsx). TikTok
+ * keeps it up to date, so new videos show without editing the page.
+ */
+const tiktokProfileType = {
+  name: 'tiktokProfile',
+  title: 'TikTok profile (newest videos)',
+  type: 'object',
+  icon: TikTokIcon,
+  fields: [
+    {
+      name: 'username',
+      title: 'TikTok username',
+      type: 'string',
+      description: 'The account name, like texas.solar.and.ro. A profile link works too.',
+      validation: (Rule) =>
+        Rule.required().custom(
+          (value) =>
+            !value || Boolean(tiktokUsername(value)) || 'Type a TikTok username, like texas.solar.and.ro.',
+        ),
+    },
+  ],
+  preview: {
+    select: { username: 'username' },
+    prepare: ({ username }) => ({
+      title: 'TikTok profile',
+      subtitle: username ? `@${tiktokUsername(username) || username}` : 'No username yet',
+    }),
   },
 }
 
@@ -6323,5 +6355,6 @@ export default [
   installProcessSectionType,
   pageSectionType,
   tiktokPostType,
+  tiktokProfileType,
   ...pageDocuments,
 ]
