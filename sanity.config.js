@@ -38,6 +38,7 @@ import { studioStructure } from './src/sanity/studioStructure'
 import { aiDraftingTool } from './src/sanity/tools/aiDraftingTool'
 import { contextChatTool } from './src/sanity/tools/contextChatTool'
 import { pageSpeedTool } from './src/sanity/tools/pageSpeedTool'
+import { canUsePreviewSync, previewSyncTool } from './src/sanity/tools/previewSyncTool'
 import { videoTool } from './src/sanity/tools/videoTool'
 
 const previewModeRoutes = {
@@ -155,12 +156,14 @@ export default defineConfig({
     ],
   },
   // The Deploy plugin adds its tool first, which would make Studio open on it; keep it last.
-  tools: (prev) => [
+  tools: (prev, context) => [
     ...prev.filter((tool) => tool.name !== 'vercel-deploy'),
     contextChatTool(),
     aiDraftingTool(),
     pageSpeedTool(),
     videoTool(),
+    // Admins on the production Studio only; the preview Studio never gets it.
+    ...(canUsePreviewSync({ dataset, currentUser: context.currentUser }) ? [previewSyncTool()] : []),
     ...prev.filter((tool) => tool.name === 'vercel-deploy'),
   ],
   studio: {

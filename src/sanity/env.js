@@ -5,6 +5,8 @@ export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2025-10
  */
 export const dataset =
   process.env.NEXT_PUBLIC_SANITY_DATASET || process.env.SANITY_STUDIO_DATASET || 'production'
+/** The dataset outside partners edit; the production Studio syncs from it. */
+export const PREVIEW_DATASET = 'preview'
 export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'xuhfhjna'
 
 /**
