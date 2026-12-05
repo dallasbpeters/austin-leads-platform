@@ -16,6 +16,7 @@ const TikTokEmbed = ({ url }) => {
   return (
     <div className="tiktok-post" data-third-party-embed="tiktok">
       <iframe
+        sandbox
         className="tiktok-post__frame"
         src={`https://www.tiktok.com/embed/v2/${videoId}`}
         title="TikTok video"

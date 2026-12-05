@@ -5,6 +5,25 @@ This file is auto-generated from "sanity dev".
 Modifications to this file are automatically discarded.
 -->
   <head>
+    <script>
+      try {
+        const params = location.hash.slice(1).split('&')
+        const kept = params.filter(function (param) {
+          var match = /^(sid|token|claim)=(.*)$/.exec(param)
+          if (!match) return true
+          var found = (globalThis.__SANITY_AUTH_HASH_PARAMS__ = globalThis.__SANITY_AUTH_HASH_PARAMS__ || {})
+          if (!(match[1] in found)) found[match[1]] = match[2]
+          return false
+        })
+        if (kept.length !== params.length) {
+          history.replaceState(
+            history.state,
+            '',
+            location.pathname + location.search + (kept.length ? '#' + kept.join('&') : ''),
+          )
+        }
+      } catch (err) {}
+    </script>
     <meta charset="utf-8" />
     <meta
       content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"

@@ -11,7 +11,6 @@ import { getSql } from '../src/lib/db/pool.mjs'
 const KEEP_ADMIN = new Set(
   [
     'dallaspeters@gmail.com',
-    'admin@texassolarandroofing.com',
     'admin@texassolarandroofingpros.com',
     normalizeEmail(process.env.AUTH_ADMIN_EMAIL),
   ]
