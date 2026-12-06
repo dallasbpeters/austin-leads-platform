@@ -59,6 +59,16 @@ describe(GlassCardLink, () => {
     expect(navigate).toHaveBeenCalledTimes(2)
   })
 
+  it('covers the screen with a loading status only while the navigation is pending', () => {
+    const { rerender } = render(<GlassCardLink href="/detach-reset" label="See how it works" />)
+    expect(screen.queryByRole('status')).toBeNull()
+
+    linkStatus.pending = true
+    rerender(<GlassCardLink href="/detach-reset" label="See how it works" />)
+
+    expect(screen.getByRole('status').textContent).toBe('Loading the page')
+  })
+
   it('does not block repeat taps on a link to a section of the same page', () => {
     render(<GlassCardLink href="#reviews" label="See how it works" />)
 

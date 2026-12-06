@@ -3,6 +3,7 @@
 import { ArrowUpRight } from 'iconoir-react'
 import Link, { useLinkStatus } from 'next/link'
 import { useCallback, useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 import { resolveSectionAnchor } from '@/components/platform/public-site-utils'
 
@@ -52,7 +53,22 @@ function startsPageChange(event, href) {
   return url.origin === window.location.origin && url.pathname !== window.location.pathname
 }
 
-/* A page can take a few seconds on its first visit: show a spinner at once so the tap is not repeated. */
+/*
+ * A page can take a few seconds to load its scripts on a phone, and until then the
+ * old page stays on screen. Cover the screen at once so the tap is not repeated.
+ * The cover is client-only: a route loading.js would put the server HTML of every
+ * public page behind a Suspense fallback that needs JavaScript to swap.
+ */
+function PendingCover() {
+  return createPortal(
+    <output className="solar-hero__glass-link-cover">
+      <span className="solar-hero__glass-link-cover-spinner" aria-hidden="true" />
+      <span className="sr-only">Loading the page</span>
+    </output>,
+    document.body,
+  )
+}
+
 function LinkIcon({ onIdle }) {
   const { pending } = useLinkStatus()
   useEffect(() => {
@@ -61,9 +77,12 @@ function LinkIcon({ onIdle }) {
     }
   }, [pending, onIdle])
   return (
-    <span className="solar-hero__glass-link-icon" data-pending={pending || undefined} aria-hidden="true">
-      <ArrowUpRight strokeWidth={2} />
-    </span>
+    <>
+      <span className="solar-hero__glass-link-icon" data-pending={pending || undefined} aria-hidden="true">
+        <ArrowUpRight strokeWidth={2} />
+      </span>
+      {pending ? <PendingCover /> : null}
+    </>
   )
 }
 
