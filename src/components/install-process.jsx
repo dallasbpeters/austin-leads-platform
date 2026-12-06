@@ -19,6 +19,8 @@ const framePath = (index) => `/animations/detach-reset/frame-${String(index + 1)
 // Extra scroll distance (beyond one viewport) used to scrub the animation. The
 // taller this is, the slower/smoother the playback as the section is pinned.
 const SCRUB_HEIGHT = '300vh'
+// Latest start for the frame downloads after the section nears the viewport, if the browser is never idle.
+const FRAME_LOAD_DELAY_MS = 2000
 
 /** Every 8th frame first, so a rough version plays early, then the rest. */
 const loadOrder = () => {
@@ -97,25 +99,38 @@ const InstallProcess = ({
     return () => observer.disconnect()
   }, [])
 
+  /*
+   * On /detach-reset this section opens the page, so the frames (about 8 MB) would
+   * compete with the page's own scripts and first paint. Start them when the
+   * browser is idle after the first paint.
+   */
   useEffect(() => {
     if (!shouldLoad) {
       return
     }
-    // With reduced motion, show only the finished house.
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const order = reduced ? [FRAME_COUNT - 1] : loadOrder()
-    for (const index of order) {
-      const image = new Image()
-      image.decoding = 'async'
-      image.addEventListener('load', () => {
-        const shown = reduced ? FRAME_COUNT - 1 : current.current
-        if (Math.abs(index - shown) < 4) {
-          drawFrame(canvasRef.current, frames.current, shown)
-        }
-      })
-      image.src = framePath(index)
-      frames.current[index] = image
+    const loadFrames = () => {
+      // With reduced motion, show only the finished house.
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      const order = reduced ? [FRAME_COUNT - 1] : loadOrder()
+      for (const index of order) {
+        const image = new Image()
+        image.decoding = 'async'
+        image.addEventListener('load', () => {
+          const shown = reduced ? FRAME_COUNT - 1 : current.current
+          if (Math.abs(index - shown) < 4) {
+            drawFrame(canvasRef.current, frames.current, shown)
+          }
+        })
+        image.src = framePath(index)
+        frames.current[index] = image
+      }
     }
+    if (typeof window.requestIdleCallback !== 'function') {
+      const timer = setTimeout(loadFrames, FRAME_LOAD_DELAY_MS)
+      return () => clearTimeout(timer)
+    }
+    const idle = window.requestIdleCallback(loadFrames, { timeout: FRAME_LOAD_DELAY_MS })
+    return () => window.cancelIdleCallback(idle)
   }, [shouldLoad])
 
   // Keep the canvas at the screen's pixel size, and redraw when it changes.
