@@ -2,6 +2,7 @@
 
 import { ArrowUpRight } from 'iconoir-react'
 import Link, { useLinkStatus } from 'next/link'
+import { useCallback, useEffect, useRef } from 'react'
 
 import { resolveSectionAnchor } from '@/components/platform/public-site-utils'
 
@@ -35,9 +36,30 @@ function scrollToRenamedSection(event, href) {
   window.history.pushState(null, '', `#${targetId}`)
 }
 
+/** Whether a plain tap on the link loads another page (not a section of this page, not a new tab). */
+function startsPageChange(event, href) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return false
+  }
+  const url = new URL(href, window.location.href)
+  return url.origin === window.location.origin && url.pathname !== window.location.pathname
+}
+
 /* A page can take a few seconds on its first visit: show a spinner at once so the tap is not repeated. */
-function LinkIcon() {
+function LinkIcon({ onIdle }) {
   const { pending } = useLinkStatus()
+  useEffect(() => {
+    if (!pending) {
+      onIdle()
+    }
+  }, [pending, onIdle])
   return (
     <span className="solar-hero__glass-link-icon" data-pending={pending || undefined} aria-hidden="true">
       <ArrowUpRight strokeWidth={2} />
@@ -45,15 +67,30 @@ function LinkIcon() {
   )
 }
 
+/* Longest time repeat taps are ignored, so a navigation that never reports pending cannot leave the link dead. */
+const MAX_IGNORE_TAPS_MS = 5000
+
 export default function GlassCardLink({ href, label }) {
+  // Set on the first tap, before the pending state renders, so that quick repeat taps do not start the navigation again.
+  const navigationStartedAt = useRef(null)
+  const clearNavigation = useCallback(() => {
+    navigationStartedAt.current = null
+  }, [])
+
+  const handleClick = (event) => {
+    const startedAt = navigationStartedAt.current
+    if (startedAt !== null && event.timeStamp - startedAt < MAX_IGNORE_TAPS_MS) {
+      event.preventDefault()
+      return
+    }
+    scrollToRenamedSection(event, href)
+    navigationStartedAt.current = startsPageChange(event, href) ? event.timeStamp : null
+  }
+
   return (
-    <Link
-      href={href}
-      className="solar-hero__glass-link"
-      onClick={(event) => scrollToRenamedSection(event, href)}
-    >
+    <Link href={href} className="solar-hero__glass-link" onClick={handleClick}>
       <span className="solar-hero__glass-link-label">{label}</span>
-      <LinkIcon />
+      <LinkIcon onIdle={clearNavigation} />
     </Link>
   )
 }
