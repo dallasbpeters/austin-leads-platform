@@ -10,7 +10,7 @@ import { Resend } from 'resend'
 import { getLeadRoutingSettings } from '@/lib/leads/settings'
 import { getZohoAccessToken, zohoAuthHeader } from '@/lib/zoho/auth'
 
-import { formatOutput } from './model'
+import { formatOutput, isAsked } from './model'
 
 const escapeHtml = (value) =>
   String(value ?? '')
@@ -21,16 +21,22 @@ const escapeHtml = (value) =>
 
 const visibleOutputs = (result) => result.outputs.filter((output) => output.format !== 'hidden')
 
-/** "Answer" text for each question, e.g. "Under 10 years" rather than 5. */
+/**
+ * "Answer" text for each question, e.g. "Under 10 years" rather than 5.
+ * Questions the form skipped ("Ask only when" was false) are left out, so a
+ * "No battery" answer is not followed by "How many batteries? 1".
+ */
 function answerRows(model, result) {
-  return model.inputs.map((input) => {
-    const value = result.values[input.key]
-    const option = input.options?.find((candidate) => candidate.value === value)
-    const text = option
-      ? option.label
-      : `${input.prefix || ''}${value?.toLocaleString('en-US')}${input.suffix ? ` ${input.suffix}` : ''}`
-    return [input.label, text]
-  })
+  return model.inputs
+    .filter((input) => isAsked(input, result.values))
+    .map((input) => {
+      const value = result.values[input.key]
+      const option = input.options?.find((candidate) => candidate.value === value)
+      const text = option
+        ? option.label
+        : `${input.prefix || ''}${value?.toLocaleString('en-US')}${input.suffix ? ` ${input.suffix}` : ''}`
+      return [input.label, text]
+    })
 }
 
 function table(rows) {
