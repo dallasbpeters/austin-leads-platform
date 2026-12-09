@@ -44,5 +44,5 @@ _Copied from Sanity's agent toolkit (MIT, see LICENSE). This section is specific
 - Check for `RoofingContractor` or `LocalBusiness` JSON-LD with name, phone, address or `areaServed` counties, and `sameAs` profiles. Location pages should name the city and county in the H1, the title, and the first paragraph.
 - FAQ sections are the best AEO asset on the site: each answer should open with the direct answer in one or two sentences (a number with "varies by roof, usage, utility, and carrier"), then the detail. `FAQPage` JSON-LD should match the visible questions word for word.
 - Guides are where EEAT lives: a named author or crew lead, a reviewed or updated date, and first-hand photos beat stock.
-- Metadata in Sanity (`seo.title`, `seo.description`) overrides the computed defaults. Fix one page with `propose_sanity_seo_draft`; fix a pattern across many pages (a template that drops the city, say) in code with a PR.
+- Metadata in Sanity (`seo.title`, `seo.description`) overrides the computed defaults. Fix one page with `propose_sanity_draft`; fix a pattern across many pages (a template that drops the city, say) in code with a PR.
 - Never write about the federal solar tax credit. It expired December 31, 2025.
