@@ -9,6 +9,7 @@ import { getSanityServerClient } from '@/sanity/client'
 const protectedPaths = [
   '/dashboard',
   '/reels',
+  '/videos',
   '/social',
   '/analytics',
   '/crm',
@@ -25,6 +26,7 @@ const protectedPaths = [
 const protectedApiPrefixes = [
   '/api/domains',
   '/api/reels',
+  '/api/videos',
   '/api/social',
   '/api/publish-jobs',
   '/api/analytics',
@@ -46,6 +48,7 @@ const PUBLIC_API_PATHS = new Set(['/api/quotes/email-events'])
 const OPERATOR_SHELL_PREFIXES = [
   '/dashboard',
   '/reels',
+  '/videos',
   '/social',
   '/analytics',
   '/crm',
