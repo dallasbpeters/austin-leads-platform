@@ -7,7 +7,7 @@ An [eve](https://vercel.com/docs/frameworks/agents/eve) agent, deployed on Verce
 | `tsrp` | www.texassolarandroofingpros.com | dallasbpeters/austin-leads-platform (public) | Sanity `xuhfhjna` |
 | `tandra` | www.tandra.me | dallasbpeters/tandra-peters-consulting (public) | Sanity `7irm699i` |
 | `justice` | www.justice-peters.com | dallasbpeters/justice-website (private) | Sanity `7gfy8f7f` |
-| `portfolio` | dallaspeters.com (site key `dallas-images`) | Dallas-Peters-Design-Co/photo-portfolio (private) | none |
+| `portfolio` | dallaspeters.com (site key `dallas-images`) | dallasbpeters/photo-portfolio (private) | none |
 
 Each site's URL, repo, rules, banned text, protected paths and PR limits live in `agent/lib/sites.ts`. To add a site, add an entry there and give the GitHub token access to its repo.
 
@@ -67,8 +67,7 @@ site-agent/
 
 1. **Create the Vercel project.** From this folder: `npx eve link` (create a new project, for example `tsrp-site-agent`), or import the repo in Vercel with **Root Directory** set to `site-agent`. It is separate from the site's own project, so a bad agent deploy can't affect the site.
 2. **Add environment variables** to that project from `.env.example`:
-   - `GITHUB_TOKEN`: a fine-grained token owned by `dallasbpeters` for `austin-leads-platform`, `tandra-peters-consulting` and `justice-website`, with Contents, Pull requests, and Issues set to read/write.
-   - `GITHUB_TOKEN_DPDC`: a second fine-grained token with **Resource owner** `Dallas-Peters-Design-Co`, for `photo-portfolio` only, with the same three permissions. A fine-grained token can only reach one owner's repos.
+   - `GITHUB_TOKEN`: a fine-grained token owned by `dallasbpeters` for `austin-leads-platform`, `tandra-peters-consulting`, `justice-website` and `photo-portfolio`, with Contents, Pull requests, and Issues set to read/write.
    - `SANITY_TANDRA_READ_TOKEN`, `SANITY_JUSTICE_READ_TOKEN`: optional Viewer tokens, only needed if those datasets are private.
    - `SANITY_CONTEXT_MCP_URL` and `SANITY_CONTEXT_ORG_TOKEN`: the same values the site uses for `POST /api/chat`.
    - `SANITY_API_WRITE_TOKEN`: an Editor token, used only to save unpublished SEO drafts.
