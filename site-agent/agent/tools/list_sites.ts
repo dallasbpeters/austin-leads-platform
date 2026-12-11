@@ -19,6 +19,7 @@ export default defineTool({
         rulesFiles: s.rulesFiles,
         rules: s.rules,
         githubConfigured: Boolean(process.env[s.githubTokenEnv]?.trim()),
+        sanityDrafts: Boolean(s.sanity && process.env[s.sanity.writeTokenEnv]?.trim()),
         prsPerRun: s.prsPerRun,
         maxOpenPrs: s.maxOpenPrs,
       })),

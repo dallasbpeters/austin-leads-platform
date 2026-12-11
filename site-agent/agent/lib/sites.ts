@@ -19,7 +19,11 @@ export type Site = {
   githubTokenEnv: string
   /** Public repos get only public-safe text in their PRs and report issues. */
   publicRepo: boolean
-  sanity?: { projectId: string; dataset: string; readTokenEnv: string }
+  /**
+   * The site's Sanity dataset. The agent reads it and saves UNPUBLISHED drafts with
+   * the token in `writeTokenEnv` (an Editor token). A person publishes in Studio.
+   */
+  sanity?: { projectId: string; dataset: string; readTokenEnv: string; writeTokenEnv: string; studioUrl?: string }
   /** Repo files with rules the agent must read before changing code. */
   rulesFiles: string[]
   /** Hard rules, shown to the model and summarized in the report. */
@@ -52,7 +56,13 @@ export const SITES: Site[] = [
     baseBranch: env('GITHUB_BASE_BRANCH') ?? 'main',
     githubTokenEnv: 'GITHUB_TOKEN',
     publicRepo: true,
-    sanity: { projectId: env('SANITY_PROJECT_ID') ?? 'xuhfhjna', dataset: env('SANITY_DATASET') ?? 'production', readTokenEnv: 'SANITY_API_READ_TOKEN' },
+    sanity: {
+      projectId: env('SANITY_PROJECT_ID') ?? 'xuhfhjna',
+      dataset: env('SANITY_DATASET') ?? 'production',
+      readTokenEnv: 'SANITY_API_READ_TOKEN',
+      writeTokenEnv: 'SANITY_API_WRITE_TOKEN',
+      studioUrl: env('SANITY_STUDIO_URL') ?? 'https://austin-leads-platform.sanity.studio',
+    },
     rulesFiles: ['AGENTS.md', 'CLAUDE.md', 'DESIGN.md'],
     rules: [
       'There is no federal solar tax credit. It expired December 31, 2025. Never mention it.',
@@ -73,7 +83,13 @@ export const SITES: Site[] = [
     baseBranch: 'main',
     githubTokenEnv: 'GITHUB_TOKEN',
     publicRepo: true,
-    sanity: { projectId: '7irm699i', dataset: 'production', readTokenEnv: 'SANITY_TANDRA_READ_TOKEN' },
+    sanity: {
+      projectId: '7irm699i',
+      dataset: 'production',
+      readTokenEnv: 'SANITY_TANDRA_READ_TOKEN',
+      writeTokenEnv: 'SANITY_TANDRA_WRITE_TOKEN',
+      studioUrl: env('SANITY_TANDRA_STUDIO_URL'),
+    },
     rulesFiles: ['AGENTS.md', 'DESIGN.md', '.impeccable.md', 'docs/tandra-site-review-and-marketing.md'],
     rules: [
       "Write site copy in Tandra's first person. Never refer to Tandra in the third person.",
@@ -100,7 +116,13 @@ export const SITES: Site[] = [
     baseBranch: 'main',
     githubTokenEnv: 'GITHUB_TOKEN',
     publicRepo: false,
-    sanity: { projectId: '7gfy8f7f', dataset: 'production', readTokenEnv: 'SANITY_JUSTICE_READ_TOKEN' },
+    sanity: {
+      projectId: '7gfy8f7f',
+      dataset: 'production',
+      readTokenEnv: 'SANITY_JUSTICE_READ_TOKEN',
+      writeTokenEnv: 'SANITY_JUSTICE_WRITE_TOKEN',
+      studioUrl: env('SANITY_JUSTICE_STUDIO_URL'),
+    },
     rulesFiles: ['AGENTS.md', 'CLAUDE.md'],
     rules: ['Code style: no var, no dangerouslySetInnerHTML, no eval.'],
     banned: [
