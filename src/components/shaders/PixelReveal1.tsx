@@ -72,10 +72,10 @@ const PixelReveal = ({ imageURL, className, colorA, colorB }: PixelRevealProps) 
             type: 'map',
             source: 'idmostv5d9xi2rmvn45',
             channel: 'alpha',
-            inputMax: 1,
+            inputMax: 0.7,
             inputMin: 0.3,
             outputMax: 0.75,
-            outputMin: 0.15,
+            outputMin: 0.1,
           }}
         />
       </Shader>
