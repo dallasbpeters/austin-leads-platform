@@ -524,6 +524,25 @@
   animation: var(--animate-spin);
 }
 
+/* Covers the screen while a glass card link loads another page (PendingCover in glass-card-link.jsx). */
+.solar-hero__glass-link-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: grid;
+  place-items: center;
+  background: var(--color-background);
+}
+
+.solar-hero__glass-link-cover-spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 4px solid var(--color-primary);
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+  animation: var(--animate-spin);
+}
+
 /* The image bleeds to the card edges and fades in from the glass above it. */
 .solar-hero__glass-image {
   display: block;

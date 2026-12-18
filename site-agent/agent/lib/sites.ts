@@ -115,10 +115,9 @@ export const SITES: Site[] = [
     id: 'portfolio',
     name: 'Dallas Peters portfolio (dallaspeters.com)',
     url: 'https://dallaspeters.com',
-    repo: 'Dallas-Peters-Design-Co/photo-portfolio',
+    repo: 'dallasbpeters/photo-portfolio',
     baseBranch: 'main',
-    // Fine-grained tokens belong to one owner, so the org repo needs its own token.
-    githubTokenEnv: 'GITHUB_TOKEN_DPDC',
+    githubTokenEnv: 'GITHUB_TOKEN',
     publicRepo: false,
     rulesFiles: ['AGENTS.md', '.impeccable.md'],
     rules: [

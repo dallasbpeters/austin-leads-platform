@@ -94,4 +94,15 @@ describe('proxy behind the Next.js middleware adapter', () => {
     const markdown = await runProxy(`https://${HOST}/about`, { accept: 'text/markdown' })
     expect(markdown.rewritePath).toBe('/agent/markdown/texas-solar-and-roofing-pros/about')
   })
+
+  it('sends a signed-out visitor on an admin page to sign-in, not to a tenant page that 404s', async () => {
+    for (const path of ['/videos', '/reels', '/dashboard']) {
+      const { response, rewritePath } = await runProxy(`https://${HOST}${path}`, { 'user-agent': CHROME_UA })
+      expect(rewritePath).toBeNull()
+      expect(response.status).toBe(307)
+      const location = new URL(response.headers.get('location'), `https://${HOST}`)
+      expect(location.pathname).toBe('/sign-in')
+      expect(location.searchParams.get('callbackUrl')).toBe(path)
+    }
+  })
 })
