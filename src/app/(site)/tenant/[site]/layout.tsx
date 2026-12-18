@@ -95,6 +95,10 @@ const TenantRootLayout = async ({ children, params }: TenantLayoutProps) => {
               title="Get a free quote"
               context={{
                 sourceSection: 'contact_fab',
+                // /api/leads needs to know which site the lead came from.
+                siteSlug: site?.slug || 'texas-solar-and-roofing-pros',
+                siteName: site?.name || 'Texas Solar and Roofing Pros',
+                sourceDomain: site?.primaryDomain || 'texassolarandroofingpros.com',
                 ...(site?.jobber?.requestFormUrl ? { jobberRequestFormUrl: site.jobber.requestFormUrl } : {}),
               }}
             />
