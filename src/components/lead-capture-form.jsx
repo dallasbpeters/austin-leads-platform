@@ -2,14 +2,15 @@
 'use client'
 
 import JobberWorkRequestEmbed, { JOBBER_FORM_IDS } from '@/components/jobber-work-request-embed'
+import ServiceRequestForm from '@/components/service-request-form'
 import { trackAnalyticsEvent } from '@/lib/analytics/client'
+import { usesJobberEmbed } from '@/lib/leads/request-context'
 import { useEffect, useRef } from 'react'
 
 export default function LeadCaptureForm({ context }) {
   const formRef = useRef(null)
   const hasTrackedViewRef = useRef(false)
-  const formId =
-    context?.siteSlug === 'txchristmaslights' ? JOBBER_FORM_IDS.txchristmaslights : JOBBER_FORM_IDS.default
+  const jobberEmbed = usesJobberEmbed(context?.siteSlug)
 
   useEffect(() => {
     const element = formRef.current
@@ -54,7 +55,11 @@ export default function LeadCaptureForm({ context }) {
 
   return (
     <div ref={formRef}>
-      <JobberWorkRequestEmbed formId={formId} requestFormUrl={context?.jobberRequestFormUrl} />
+      {jobberEmbed ? (
+        <JobberWorkRequestEmbed formId={JOBBER_FORM_IDS.txchristmaslights} />
+      ) : (
+        <ServiceRequestForm context={context} />
+      )}
     </div>
   )
 }

@@ -58,7 +58,7 @@ const sameText = (a, b) =>
     .trim()
     .toLowerCase()
 
-async function findOrCreateJobberProperty(clientId, inputs) {
+export async function findOrCreateJobberProperty(clientId, inputs) {
   const data = await executeJobberQuery(CLIENT_PROPERTIES_QUERY, { clientId })
   const properties = data?.client?.clientProperties?.nodes || []
   const match = properties.find((property) => sameText(property.address?.street1, inputs.propertyAddress))

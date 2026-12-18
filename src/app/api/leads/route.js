@@ -1,7 +1,9 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 
+import { sendServiceRequestToJobber } from '@/lib/jobber/request'
 import { createLeadSubmission, ensureLeadSubmissionsTable, hasLeadDatabase } from '@/lib/leads/db'
 import { sendLeadNotificationEmail } from '@/lib/leads/email'
+import { SERVICE_REQUEST_FORM } from '@/lib/leads/source-types'
 
 function badRequest(message, status = 400) {
   return NextResponse.json({ error: message }, { status })
@@ -17,6 +19,14 @@ function normalizeString(value) {
   return String(value || '').trim()
 }
 
+/** The house address the service request form asks for; other forms send none. */
+function normalizeAddress(value) {
+  const street = normalizeString(value?.street)
+  const city = normalizeString(value?.city)
+  const zip = normalizeString(value?.zip)
+  return street || city || zip ? { street, city, zip } : null
+}
+
 export async function POST(request) {
   if (!hasLeadDatabase()) {
     return badRequest('Lead database is not configured.', 503)
@@ -27,6 +37,15 @@ export async function POST(request) {
   if (!payload) {
     return badRequest('Invalid request body.')
   }
+
+  // A hidden field people never see; a bot fills it. Answer as if it worked so the bot moves on.
+  if (normalizeString(payload.trap)) {
+    console.info('Lead submission dropped by the spam trap.', { pagePath: normalizeString(payload.pagePath) })
+    return NextResponse.json({ ok: true })
+  }
+
+  const isServiceRequest = payload.requestType === SERVICE_REQUEST_FORM
+  const address = normalizeAddress(payload.address)
 
   const fullName = normalizeString(payload.fullName)
   const email = normalizeEmail(payload.email)
@@ -49,6 +68,10 @@ export async function POST(request) {
     return badRequest('Lead source context is incomplete.', 422)
   }
 
+  if (isServiceRequest && !address?.street) {
+    return badRequest('A street address is required.')
+  }
+
   if (!privacyAccepted) {
     return badRequest('You must agree to be contacted to submit this form.')
   }
@@ -68,7 +91,11 @@ export async function POST(request) {
     sourceDomain,
     pagePath,
     pageTitle: normalizeString(payload.pageTitle),
-    metadata: payload.metadata || {},
+    metadata: {
+      ...payload.metadata,
+      ...(address ? { address } : {}),
+      ...(isServiceRequest ? { form: SERVICE_REQUEST_FORM } : {}),
+    },
   }
 
   const submission = await createLeadSubmission(leadInput)
@@ -99,6 +126,16 @@ export async function POST(request) {
     console.error('Lead notification email failed.', {
       leadId: submission.id,
       message: error instanceof Error ? error.message : String(error),
+    })
+  }
+
+  // The service request form replaced Jobber's embed, so its leads become Jobber Requests.
+  // After the response, so Jobber never slows the visitor down or loses the lead.
+  if (isServiceRequest) {
+    after(async () => {
+      const jobber = await sendServiceRequestToJobber({ ...leadInput, id: submission.id })
+      const log = jobber.status === 'failed' ? console.error : console.info
+      log('Lead Jobber request.', { leadId: submission.id, ...jobber })
     })
   }
 

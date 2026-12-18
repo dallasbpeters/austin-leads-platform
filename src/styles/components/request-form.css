@@ -1,0 +1,103 @@
+/* .request-form: the site's own service request form (service-request-form.jsx), in place of Jobber's embed. */
+
+.request-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  width: 100%;
+  max-width: 48rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  color: var(--foreground);
+  background: #fff;
+}
+
+.request-form__field {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+}
+
+.request-form__field--wide,
+.request-form__consent,
+.request-form__error {
+  grid-column: 1 / -1;
+}
+
+.request-form__label {
+  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.request-form__input {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  font: inherit;
+  color: var(--foreground);
+  background: #f8fafc;
+}
+
+.request-form__textarea {
+  min-height: 7rem;
+  padding-block: 0.625rem;
+  resize: vertical;
+}
+
+.request-form__input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.request-form__input:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.request-form__consent {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.request-form__submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 2.75rem;
+  padding-inline: 1.5rem;
+  border: none;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #de1017;
+  cursor: pointer;
+}
+
+.request-form__submit:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.request-form__submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.request-form__error {
+  margin: 0;
+  color: #fb2c36;
+}
+
+/* Off screen rather than display: none, so bots that skip hidden fields still fill it. */
+.request-form__trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
