@@ -43,6 +43,19 @@
   background: #f8fafc;
 }
 
+/* The shared Select trigger, matched to the text inputs. */
+.request-form__field [data-slot='select-trigger'] {
+  height: auto;
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border-color: var(--border);
+  border-radius: 0.75rem;
+  font: inherit;
+  color: var(--foreground);
+  background: #f8fafc;
+  box-shadow: none;
+}
+
 .request-form__textarea {
   min-height: 7rem;
   padding-block: 0.625rem;

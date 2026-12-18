@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useId, useState } from 'react'
 
 import { JOBBER_THANK_YOU_PATH } from '@/components/jobber-conversion'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { trackAnalyticsEvent } from '@/lib/analytics/client'
 import { LEAD_SERVICE_OPTIONS, normalizeLeadServiceInterest } from '@/lib/leads/service-options'
 import { SERVICE_REQUEST_FORM } from '@/lib/leads/source-types'
@@ -188,18 +189,22 @@ export default function ServiceRequestForm({
         <label htmlFor={id('service')} className="request-form__label">
           What do you need help with?
         </label>
-        <select
-          id={id('service')}
-          className="request-form__input"
+        <Select
+          name="serviceInterest"
           value={form.serviceInterest}
-          onChange={setField('serviceInterest')}
+          onValueChange={(value) => setForm((current) => ({ ...current, serviceInterest: value }))}
         >
-          {LEAD_SERVICE_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
+          <SelectTrigger id={id('service')} className="w-full">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent position="popper">
+            {LEAD_SERVICE_OPTIONS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
       <div className="request-form__field request-form__field--wide">
         <label htmlFor={id('notes')} className="request-form__label">
