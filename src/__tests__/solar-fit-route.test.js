@@ -5,6 +5,8 @@ const mocks = vi.hoisted(() => ({
   sendSolarFitEmails: vi.fn(async () => ({ team: 'sent', homeowner: 'sent' })),
   appendSolarFitRow: vi.fn(async () => ({ status: 'added' })),
   createDraftQuoteFromEstimate: vi.fn(async () => ({ status: 'created' })),
+  estimateToQuoteInputs: vi.fn(() => ({ panelQuantity: 10, panelWatts: 400, systemPrice: 30000 })),
+  sendEstimateToJobber: vi.fn(async () => ({ status: 'created' })),
   afterCallbacks: [],
 }))
 
@@ -23,7 +25,9 @@ vi.mock('@/lib/solar-fit/notify', () => ({
 }))
 vi.mock('@/lib/quotes/from-estimate', () => ({
   createDraftQuoteFromEstimate: mocks.createDraftQuoteFromEstimate,
+  estimateToQuoteInputs: mocks.estimateToQuoteInputs,
 }))
+vi.mock('@/lib/jobber/estimate', () => ({ sendEstimateToJobber: mocks.sendEstimateToJobber }))
 vi.mock('@/lib/solar-fit/google', () => ({}))
 vi.mock('@/sanity/client', () => ({ sanityServerClient: null }))
 
@@ -60,6 +64,7 @@ describe('POST /api/solar-fit', () => {
     expect(mocks.appendSolarFitRow).toHaveBeenCalledOnce()
     await Promise.all(mocks.afterCallbacks.map((callback) => callback()))
     expect(mocks.createDraftQuoteFromEstimate).toHaveBeenCalledOnce()
+    expect(mocks.sendEstimateToJobber).toHaveBeenCalledOnce()
   })
 
   it('still saves the lead when the bot trap is filled, marked as a possible bot', async () => {

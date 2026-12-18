@@ -2,7 +2,7 @@ import { after, NextResponse } from 'next/server'
 
 import { sendEstimateToJobber } from '@/lib/jobber/estimate'
 import { createLeadSubmission, ensureLeadSubmissionsTable, hasLeadDatabase } from '@/lib/leads/db'
-import { createDraftQuoteFromEstimate } from '@/lib/quotes/from-estimate'
+import { createDraftQuoteFromEstimate, estimateToQuoteInputs } from '@/lib/quotes/from-estimate'
 import { isInTexas, placeLocation, roofAt } from '@/lib/solar-fit/google'
 import { computeWithRoof, resolveModel, roofExtras } from '@/lib/solar-fit/model'
 import { appendSolarFitRow, sendSolarFitEmails } from '@/lib/solar-fit/notify'
@@ -148,10 +148,10 @@ export async function POST(request) {
 
   console.info('Solar fit request handled.', { leadId, email, sheet, qualifies: result.qualifies })
 
-  // A draft quote for the team to finish in /quotes. After the response, so the
-  // roof picture never slows the visitor down.
+  // Save the estimate as a local draft and send it to Jobber independently.
+  // Both happen after the response so neither slows down the visitor.
   after(async () => {
-    const quote = await createDraftQuoteFromEstimate({
+    const estimate = {
       lead,
       model,
       answers: result.values,
@@ -160,15 +160,17 @@ export async function POST(request) {
       fullRoof: roof,
       panelCount,
       leadId,
-    })
-    const { inputs, ...quoteSummary } = quote
-    console.info('Solar fit draft quote.', { leadId, ...quoteSummary })
-
-    // The same estimate goes to Jobber as a draft Quote, so the team can work it there.
-    if (inputs) {
-      const jobber = await sendEstimateToJobber({ inputs, leadId })
-      console.info('Solar fit Jobber quote.', { leadId, ...jobber })
     }
+    const jobberInputs = estimateToQuoteInputs(estimate)
+    const [quote, jobber] = await Promise.all([
+      createDraftQuoteFromEstimate(estimate),
+      jobberInputs.panelQuantity > 0 && jobberInputs.panelWatts > 0 && jobberInputs.systemPrice > 0
+        ? sendEstimateToJobber({ inputs: jobberInputs, leadId })
+        : Promise.resolve({ status: 'skipped', reason: 'The estimate has no panel count or price.' }),
+    ])
+    const { inputs: _inputs, ...quoteSummary } = quote
+    console.info('Solar fit draft quote.', { leadId, ...quoteSummary })
+    console.info('Solar fit Jobber quote.', { leadId, ...jobber })
   })
 
   return NextResponse.json({ ok: true, qualifies: result.qualifies })
