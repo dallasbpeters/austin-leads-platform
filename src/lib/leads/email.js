@@ -34,11 +34,20 @@ const formatSubmittedAt = (value) => {
   }).format(date)
 }
 
+const formatAddress = (address) => {
+  if (!address) {
+    return ''
+  }
+  return [address.street, address.city, address.zip].filter(Boolean).join(', ')
+}
+
 const buildLeadRows = (lead) => {
   return [
     ['Name', lead.fullName],
     ['Email', lead.email],
     ['Phone', lead.phone],
+    // Only the service request form asks for an address.
+    ...(lead.metadata?.address ? [['Address', formatAddress(lead.metadata.address)]] : []),
     ['Service interest', lead.serviceInterest],
     ['Lead type', lead.sourceType],
     ['Section', lead.sourceSection],
@@ -56,6 +65,7 @@ const buildTemplateVariables = (lead) => {
     leadName: formatValue(lead.fullName, ''),
     leadEmail: formatValue(lead.email, ''),
     leadPhone: formatValue(lead.phone),
+    leadAddress: formatValue(formatAddress(lead.metadata?.address)),
     serviceInterest: formatValue(lead.serviceInterest),
     leadType: formatValue(lead.sourceType),
     sourceSection: formatValue(lead.sourceSection),
