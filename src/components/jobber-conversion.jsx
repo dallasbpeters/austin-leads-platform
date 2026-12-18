@@ -7,8 +7,9 @@ import { useEffect } from 'react'
  *
  * The site's request form (service-request-form.jsx) opens
  * /thank-you?src=jobber after a good submission, and Jobber's own request
- * pages redirect there too. The conversion fires once, then ?src=jobber is
- * removed so a refresh does not count the lead again.
+ * pages redirect there too. ?src=jobber stays in the URL, so tags and reports
+ * can read it. A reload of the page, or a return to it with the back button,
+ * does not count the lead again.
  */
 const ADS_CONVERSION_SEND_TO = 'AW-18451619356/jpMeCNLT9fccEJy8td5E'
 const SOURCE_PARAM = 'src'
@@ -20,10 +21,22 @@ const REPEAT_WINDOW_MS = 30_000
 /** Where the service request form sends the visitor after a good submission. */
 export const JOBBER_THANK_YOU_PATH = `/thank-you?${SOURCE_PARAM}=${SOURCE_VALUE}`
 
-/** Removes ?src=jobber, so a refresh or a shared link does not count another lead. */
-const removeSourceParam = (url) => {
-  url.searchParams.delete(SOURCE_PARAM)
-  window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`)
+/**
+ * True when the browser loaded this thank-you page by a reload or by the back
+ * or forward button. The navigation entry describes the page's first full
+ * load, so after the form's in-app move to /thank-you it names the form page
+ * and this is false.
+ */
+const isRepeatLoad = (url) => {
+  try {
+    const [entry] = window.performance.getEntriesByType('navigation')
+    if (!entry || (entry.type !== 'reload' && entry.type !== 'back_forward')) {
+      return false
+    }
+    return new URL(entry.name).pathname === url.pathname
+  } catch {
+    return false
+  }
 }
 
 const sentRecently = () => {
@@ -39,7 +52,7 @@ const rememberSent = () => {
   try {
     window.sessionStorage.setItem(SENT_AT_KEY, String(Date.now()))
   } catch {
-    // Private mode can refuse storage; the URL clean-up still stops repeats on refresh.
+    // Private mode can refuse storage; the reload check still stops repeats on refresh.
   }
 }
 
@@ -64,8 +77,7 @@ const JobberConversion = () => {
     if (url.searchParams.get(SOURCE_PARAM) !== SOURCE_VALUE) {
       return
     }
-    removeSourceParam(url)
-    if (sentRecently()) {
+    if (isRepeatLoad(url) || sentRecently()) {
       return
     }
     rememberSent()

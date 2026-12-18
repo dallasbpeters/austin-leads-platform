@@ -25,6 +25,7 @@ describe(JobberConversion, () => {
     cleanup()
     delete window.gtag
     vi.useRealTimers()
+    vi.restoreAllMocks()
   })
 
   it('sends the Google Ads conversion once after a Jobber submission', () => {
@@ -32,12 +33,22 @@ describe(JobberConversion, () => {
     expect(conversionCalls()).toStrictEqual([['event', 'conversion', { send_to: SEND_TO }]])
   })
 
-  it('removes ?src=jobber so a refresh does not count another lead', () => {
+  it('keeps ?src=jobber in the URL', () => {
     visit('/thank-you?src=jobber&utm_source=google')
-    expect(window.location.search).toBe('?utm_source=google')
+    expect(window.location.search).toBe('?src=jobber&utm_source=google')
+  })
 
-    cleanup()
-    render(createElement(JobberConversion))
+  it('does not count the lead again when the thank-you page is reloaded', () => {
+    const entry = { type: 'reload', name: 'http://localhost:3000/thank-you?src=jobber' }
+    vi.spyOn(window.performance, 'getEntriesByType').mockReturnValue([entry])
+    visit('/thank-you?src=jobber')
+    expect(conversionCalls()).toHaveLength(0)
+  })
+
+  it('counts the lead when the form page was reloaded before the submission', () => {
+    const entry = { type: 'reload', name: 'http://localhost:3000/service-request' }
+    vi.spyOn(window.performance, 'getEntriesByType').mockReturnValue([entry])
+    visit('/thank-you?src=jobber')
     expect(conversionCalls()).toHaveLength(1)
   })
 
