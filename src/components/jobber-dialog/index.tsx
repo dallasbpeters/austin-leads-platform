@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { trackAnalyticsEvent } from '@/lib/analytics/client'
 import { cn } from '@/lib/utils'
+import { usePathname } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
@@ -43,6 +44,17 @@ export function JobberDialog({
   const [open, setOpen] = useState(false)
   const [isReady, setIsReady] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
+  const pathname = usePathname()
+
+  /*
+   * The floating button lives in the site layout, so it stays mounted when the
+   * page changes. Close the dialog on a new page, such as /thank-you after a
+   * sent request, and start the form fresh next time.
+   */
+  useEffect(() => {
+    setOpen(false)
+    setIsReady(false)
+  }, [pathname])
 
   const analyticsParams = useMemo(
     () => ({
