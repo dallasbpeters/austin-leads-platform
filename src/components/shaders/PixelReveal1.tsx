@@ -73,8 +73,8 @@ const PixelReveal = ({ imageURL, className, colorA, colorB }: PixelRevealProps) 
             source: 'idmostv5d9xi2rmvn45',
             channel: 'alpha',
             inputMax: 1,
-            inputMin: 0.4,
-            outputMax: 0.55,
+            inputMin: 0.3,
+            outputMax: 0.75,
             outputMin: 0.15,
           }}
         />
