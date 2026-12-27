@@ -512,6 +512,8 @@ export function buildPageOutline({
     kind: 'page',
     siteName: toText(site?.name),
     title: pageTitle,
+    // The search title set in Studio, used as-is for <title> like the browser page does.
+    seoTitle: toText(page?.seo?.title),
     h1,
     description:
       toText(page?.seo?.description) || toText(page?.description) || toText(site?.seo?.description),
@@ -690,9 +692,10 @@ function htmlBlock(block, origin) {
  */
 export function renderOutlineHtml(outline, { origin = '', jsonLd = null, meta = {} } = {}) {
   const title =
-    outline.siteName && outline.title !== outline.siteName && outline.pathname !== '/'
+    outline.seoTitle ||
+    (outline.siteName && outline.title !== outline.siteName && outline.pathname !== '/'
       ? `${outline.title} | ${outline.siteName}`
-      : outline.title
+      : outline.title)
   const canonical = outline.canonicalUrl || absoluteUrl(outline.pathname, origin)
   const head = [
     '<meta charset="utf-8">',
