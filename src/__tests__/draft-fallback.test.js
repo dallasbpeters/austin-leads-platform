@@ -20,7 +20,11 @@ vi.mock(import('next/headers'), () => ({
 }))
 
 const unauthorized = Object.assign(new Error('Unauthorized - Session not found'), { statusCode: 401 })
-const failingDraftClient = { fetch: async () => Promise.reject(unauthorized) }
+const failingDraftClient = {
+  fetch: async () => {
+    throw unauthorized
+  },
+}
 
 describe(fetchWithPublishedFallback, () => {
   it('serves published content when a draft read is rejected', async () => {
