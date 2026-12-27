@@ -1979,7 +1979,21 @@ const foundNothing = (value) =>
   value === null || value === undefined || (Array.isArray(value) && value.length === 0)
 
 export const fetchWithPublishedFallback = async ({ client, isDraft, query, params, fetchOptions }) => {
-  const draftResult = await client.fetch(query, params, fetchOptions)
+  let draftResult
+  try {
+    draftResult = await client.fetch(query, params, fetchOptions)
+  } catch (error) {
+    // A revoked or missing viewer token fails every draft read with a 401. Show
+    // published content then, rather than a fixture page or a 404.
+    if (!isDraft) {
+      throw error
+    }
+    console.warn(
+      '[content] Draft-mode query failed; using published content instead. Check SANITY_API_READ_TOKEN.',
+      error?.message,
+    )
+    draftResult = null
+  }
 
   if (!isDraft || !foundNothing(draftResult)) {
     return draftResult

@@ -247,6 +247,16 @@ describe('page outline', () => {
     expect(html).toContain('<script type="application/ld+json">')
     expect(measureHtmlContentRatio(html)).toBeGreaterThan(0.05)
   })
+
+  it('uses the Studio search title for <title> when the page has one', () => {
+    const withSeo = buildPageOutline({
+      site,
+      page: { ...page, seo: { title: 'Austin Solar and Roofing | Texas Solar & Roofing Pros' } },
+      pathname: '/',
+    })
+    const html = renderOutlineHtml(withSeo, { origin: 'https://texassolarandroofingpros.com' })
+    expect(html).toContain('<title>Austin Solar and Roofing | Texas Solar &amp; Roofing Pros</title>')
+  })
 })
 
 describe('escaping', () => {

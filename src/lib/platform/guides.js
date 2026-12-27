@@ -745,12 +745,12 @@ export const solarGuides = [
     slug: 'texas-storm-damage-roof-insurance-claims',
     icon: 'Thunderstorm',
     relatedServices: ['storm-damage-restoration', 'hail-and-wind-damage-roof-inspection'],
-    title: 'Texas Storm Damage: Roof Inspection and Insurance Claims',
+    title: 'Roof Damage After a Texas Storm: Claims Guide',
     seoTitle: 'Roof Storm Damage and Insurance Claims in Texas',
     cardCopy:
       'Hail and wind response in Texas: what to document, how claims timelines work, and how to avoid preventable delays.',
     description:
-      'A practical Texas guide to storm-damage roof claims: post-storm documentation, adjuster process, deductible requirements, and timing rules that affect coverage.',
+      'What to do after a Texas storm damages your roof: photos to take, how the adjuster visit works, deductibles, and deadlines that affect coverage.',
     image: createStaticHeroImage({
       alt: 'Dark storm clouds over a Texas residential neighborhood',
       color: '#4a5568',
@@ -932,7 +932,7 @@ export const solarGuides = [
     slug: 'when-to-replace-your-roof-texas',
     icon: 'HomeSimple',
     relatedServices: ['shingle-roofing', 'metal-roofing', 'hail-and-wind-damage-roof-inspection'],
-    title: 'When Does a Texas Roof Actually Need Replacing',
+    title: 'When a Texas Roof Needs Replacing: Signs and Age',
     seoTitle: 'When to Replace Your Texas Roof',
     cardCopy:
       'Age, material life, damage signs, and the honest conversation about whether to repair, replace, or plan ahead.',
