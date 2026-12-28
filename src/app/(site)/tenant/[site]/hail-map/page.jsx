@@ -7,11 +7,23 @@ import LeadCaptureForm from '@/components/lead-capture-form'
 import { Card, CardContent } from '@/components/ui/card'
 import { resolveNavigationForSite, resolveSiteBySlug } from '@/lib/platform/content'
 import { resolveHeaderMessage } from '@/lib/platform/header-message'
+import { buildMetadataForSite } from '@/lib/platform/site-page'
 
-export const metadata = {
+const FALLBACK_METADATA = {
   title: 'Hail Map | Texas Solar and Roofing Pros',
   description:
     'Search recent hail activity near your property and request a roof + claim review from a local team.',
+}
+
+/**
+ * Reads the Sanity `hail-map` page so the title, description, canonical and share tags match
+ * the other public pages. Falls back to the copy above when no Sanity page is found.
+ * @returns {Promise<import('next').Metadata>}
+ */
+export const generateMetadata = async ({ params }) => {
+  const { site } = await params
+  const metadata = await buildMetadataForSite(site, ['hail-map'])
+  return metadata?.alternates ? metadata : FALLBACK_METADATA
 }
 
 const HailMapPage = async ({ params }) => {
