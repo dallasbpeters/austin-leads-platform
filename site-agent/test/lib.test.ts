@@ -148,3 +148,53 @@ test('the report sender is never wrapped twice (Resend refuses "A <B <c@d>>")', 
   assert.equal(senderOf('Texas Solar <info@example.com>', 'Site Agent'), 'Texas Solar <info@example.com>')
   assert.equal(senderOf(' info@example.com ', 'Site Agent'), 'Site Agent <info@example.com>')
 })
+
+test('sanity draft paths: fields, indexes and _key selectors parse; slug and bad paths are refused', async () => {
+  const { parsePath } = await import('../agent/lib/sanity-paths.ts')
+  assert.deepEqual(parsePath('seo.title'), [
+    { kind: 'field', name: 'seo' },
+    { kind: 'field', name: 'title' },
+  ])
+  assert.deepEqual(parsePath('sections[_key=="a1b2"].heading'), [
+    { kind: 'field', name: 'sections' },
+    { kind: 'key', key: 'a1b2' },
+    { kind: 'field', name: 'heading' },
+  ])
+  assert.deepEqual((parsePath('faqs[2].answer') as unknown[])[1], { kind: 'index', index: 2 })
+  assert.ok('error' in parsePath('slug.current'))
+  assert.ok('error' in parsePath('_type'))
+  assert.ok('error' in parsePath('sections[*].heading'))
+})
+
+test('sanity draft paths only land on fields whose parent exists', async () => {
+  const { parsePath, resolvePath } = await import('../agent/lib/sanity-paths.ts')
+  const doc = { seo: { title: 'Old' }, sections: [{ _key: 'a1', heading: 'Hi' }] }
+  const at = (path: string) => resolvePath(doc, parsePath(path) as never)
+  assert.deepEqual(at('seo.title'), { parentExists: true, value: 'Old' })
+  assert.deepEqual(at('seo.description'), { parentExists: true, value: undefined })
+  assert.deepEqual(at('sections[_key=="a1"].heading'), { parentExists: true, value: 'Hi' })
+  assert.equal(at('sections[_key=="zz"].heading').parentExists, false)
+  assert.equal(at('missing.title').parentExists, false)
+  assert.equal(at('sections[5]').parentExists, false)
+})
+
+test('sanity drafts get array keys, SEO length limits, and readable text for the brand checks', async () => {
+  const { seoLengthProblem, textOf, withArrayKeys } = await import('../agent/lib/sanity-paths.ts')
+  let n = 0
+  const keyed = withArrayKeys([{ _type: 'block', children: [{ _type: 'span', text: 'Hi' }] }], () => `k${n++}`) as Array<Record<string, unknown>>
+  assert.ok(keyed[0]?._key)
+  assert.ok((keyed[0]?.children as Array<Record<string, unknown>>)[0]?._key)
+  assert.ok(seoLengthProblem('seo.title', 'Too short'))
+  assert.equal(seoLengthProblem('seo.title', 'Roof Repair in Austin, TX | Free Estimates'), undefined)
+  assert.equal(seoLengthProblem('heading', 'x'), undefined)
+  assert.equal(textOf([{ _type: 'block', children: [{ _type: 'span', text: 'Claim the federal tax credit' }] }]).trim(), 'Claim the federal tax credit')
+})
+
+test('the report email says Sanity drafts are unpublished and links each one', async () => {
+  const { draftsSection } = await import('../agent/lib/report.ts')
+  const text = draftsSection([{ site: 'tsrp', document: 'Heat pumps', studioUrl: 'https://studio.example/x', change: 'Removes the tax credit paragraph.' }])
+  assert.match(text, /Nothing is live yet/u)
+  assert.match(text, /\[Heat pumps\]\(https:\/\/studio\.example\/x\)/u)
+  assert.match(text, /Texas Solar and Roofing Pros/u)
+  assert.match(draftsSection([]), /No Sanity drafts this run/u)
+})

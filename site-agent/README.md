@@ -40,7 +40,7 @@ These are enforced in code, not just asked of the model:
 | Stops opening PRs while 3 of its PRs wait for review (`SITE_AGENT_MAX_OPEN_PRS`) | `tools/open_pull_request.ts` |
 | Refuses any TSRP change that **adds** a federal solar tax credit mention, and any change that adds a site's banned text ("BirdCreek" or lucide icons on Tandra's site) | `lib/brand-rules.ts`, `lib/sites.ts` |
 | Zoho access is read-only in code, and results are aggregates with personal columns hidden | `lib/zoho.ts`, `lib/data-profile.ts` |
-| Sanity writes only to `drafts.*`, and only `seo.title` / `seo.description`, with length and brand-rule checks | `tools/propose_sanity_seo_draft.ts` |
+| Sanity writes only to `drafts.*` (never published), on existing fields only, never `slug`, images or references, with SEO length and brand-rule checks | `tools/propose_sanity_draft.ts` |
 | Spend cap: a run stops at $10 of model cost, 4M new input tokens or 250k output tokens (about $90 a month at most) | `agent.ts` |
 | HTTP API rejects anonymous callers in production (eve's default `vercelOidc` policy) | eve default channel |
 
@@ -70,7 +70,9 @@ site-agent/
    - `GITHUB_TOKEN`: a fine-grained token owned by `dallasbpeters` for `austin-leads-platform`, `tandra-peters-consulting`, `justice-website` and `photo-portfolio`, with Contents, Pull requests, and Issues set to read/write.
    - `SANITY_TANDRA_READ_TOKEN`, `SANITY_JUSTICE_READ_TOKEN`: optional Viewer tokens, only needed if those datasets are private.
    - `SANITY_CONTEXT_MCP_URL` and `SANITY_CONTEXT_ORG_TOKEN`: the same values the site uses for `POST /api/chat`.
-   - `SANITY_API_WRITE_TOKEN`: an Editor token, used only to save unpublished SEO drafts.
+   - `SANITY_API_WRITE_TOKEN`: an Editor token for TSRP, used only to save unpublished drafts.
+   - `SANITY_TANDRA_WRITE_TOKEN`, `SANITY_JUSTICE_WRITE_TOKEN`: Editor tokens for those datasets, used only to save unpublished drafts. Without one, that site's copy fixes go in the report instead.
+   - `SANITY_TANDRA_STUDIO_URL`, `SANITY_JUSTICE_STUDIO_URL`: optional; the Studio URLs, so the report email links each draft.
    - `PAGESPEED_API_KEY`: optional; the same key the site's PageSpeed tool uses.
    - `RESEND_API_KEY`, `RESEND_FROM_EMAIL` (or `REPORT_EMAIL_FROM`), and `REPORT_EMAIL_TO`: report emails.
    - `ZOHO_*` and `CHRISTMAS_SHEET_*`: the same values the site uses. The refresh token needs read scopes for Sheet, WorkDrive, and (for the CRM tool) `ZohoCRM.modules.READ`.
