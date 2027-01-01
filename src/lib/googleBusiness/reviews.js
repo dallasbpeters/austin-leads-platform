@@ -5,21 +5,25 @@
  * not enough to start:
  *   - mybusinessaccountmanagement.googleapis.com/v1  → your accounts
  *   - mybusinessbusinessinformation.googleapis.com/v1 → locations under an account
- *   - mybusiness.googleapis.com/v4                    → the reviews themselves
+ *   - businessprofilereviews.googleapis.com/v1alpha   → the reviews themselves
  *
- * Only v4 serves reviews; it is the legacy endpoint and has no v1 replacement.
+ * The reviews service replaced the legacy mybusiness.googleapis.com/v4 endpoint.
+ * It is keyed by location alone, so the account id is no longer needed to read.
  */
 
 import { googleBusinessGet } from './auth'
 
 const ACCOUNTS_URL = 'https://mybusinessaccountmanagement.googleapis.com/v1/accounts'
 const LOCATIONS_HOST = 'https://mybusinessbusinessinformation.googleapis.com/v1'
-const REVIEWS_HOST = 'https://mybusiness.googleapis.com/v4'
+const REVIEWS_HOST = 'https://businessprofilereviews.googleapis.com/v1alpha'
 
 const STAR_WORDS = { ONE: 1, TWO: 2, THREE: 3, FOUR: 4, FIVE: 5 }
 
-/** Google returns ratings as words ("FIVE"), not numbers. */
+/** The v1alpha API returns a number; the old v4 API returned a word ("FIVE"). */
 export function starRatingToNumber(starRating) {
+  if (typeof starRating === 'number') {
+    return starRating >= 1 && starRating <= 5 ? Math.round(starRating) : null
+  }
   return STAR_WORDS[starRating] ?? null
 }
 
@@ -47,18 +51,15 @@ export async function listGoogleBusinessLocations(accountName) {
 /**
  * Every review for one location, following pagination.
  *
- * `locationId` accepts either "locations/123" or the bare "123" — the v4 path
- * wants `accounts/{account}/locations/{location}`, and mixing the two prefixes
- * is the most common cause of a 404 here.
+ * `locationId` accepts either "locations/123" or the bare "123".
  */
-export async function listGoogleBusinessReviews(accountName, locationId, { maxPages = 10 } = {}) {
+export async function listGoogleBusinessReviews(locationId, { maxPages = 10 } = {}) {
   const bareLocation = String(locationId).replace(/^locations\//, '')
-  const bareAccount = String(accountName).replace(/^accounts\//, '')
   const reviews = []
   let pageToken = ''
 
   for (let page = 0; page < maxPages; page += 1) {
-    const url = new URL(`${REVIEWS_HOST}/accounts/${bareAccount}/locations/${bareLocation}/reviews`)
+    const url = new URL(`${REVIEWS_HOST}/locations/${bareLocation}/reviews`)
     url.searchParams.set('pageSize', '50')
     if (pageToken) {
       url.searchParams.set('pageToken', pageToken)
@@ -100,7 +101,8 @@ export function toSanityReview(googleReview, { siteId }) {
     _type: 'review',
     author: googleReview.reviewer?.displayName || 'Google reviewer',
     // Google's avatar URL; it ends in a size flag (=s120) that the site rewrites.
-    reviewerPhotoUrl: googleReview.reviewer?.profilePhotoUrl || undefined,
+    reviewerPhotoUrl:
+      googleReview.reviewer?.profilePhotoUri || googleReview.reviewer?.profilePhotoUrl || undefined,
     stars: stars ?? 5,
     body,
     site: siteId ? { _type: 'reference', _ref: siteId } : undefined,

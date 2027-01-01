@@ -53,14 +53,9 @@ function pickSyncedFields(doc) {
 async function syncSite(site, existingBySourceId) {
   const result = { site: site.slug, created: 0, updated: 0, skipped: 0, unchanged: 0, error: null }
 
-  if (!site.accountId) {
-    result.error = 'Missing googleBusiness.accountId'
-    return result
-  }
-
   let googleReviews
   try {
-    googleReviews = await listGoogleBusinessReviews(site.accountId, site.locationId)
+    googleReviews = await listGoogleBusinessReviews(site.locationId)
   } catch (error) {
     result.error = error instanceof Error ? error.message : String(error)
     return result
