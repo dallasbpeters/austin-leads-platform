@@ -214,12 +214,36 @@ function resolveCurrentOriginValue(canonical) {
   return getOriginFromAbsoluteUrl(canonical) || canonical
 }
 
-function resolveTitleSeo(page, site) {
-  return page.seo?.title || page.title || site.seo?.title || site.name
+/**
+ * Meta title and description for pages that exist only as code fixtures (no Sanity
+ * page, so no `seo` field). A `seo` value from Sanity always wins; these only fill
+ * the gap so the title is not just the bare page name ("Roofing").
+ */
+const FIXTURE_SEO_FALLBACKS = {
+  '/roofing': {
+    title: 'Roofing in Austin and Central Texas: Repair and Replacement',
+  },
+  '/incentives': {
+    title: 'Austin Solar Incentives and Rebates for Homeowners',
+  },
+  '/services/energy-audits': {
+    title: 'Energy Audits for Austin and Central Texas Homes',
+    description:
+      'Find where your house loses energy with blower door testing, thermal imaging, and duct diagnostics. Free estimate, no pressure.',
+  },
 }
 
-function resolveDescriptionSeo(page, site) {
-  return page.seo?.description || page.description || site.seo?.description
+function resolveTitleSeo(page, site, pathname) {
+  return page.seo?.title || FIXTURE_SEO_FALLBACKS[pathname]?.title || page.title || site.seo?.title || site.name
+}
+
+function resolveDescriptionSeo(page, site, pathname) {
+  return (
+    page.seo?.description ||
+    FIXTURE_SEO_FALLBACKS[pathname]?.description ||
+    page.description ||
+    site.seo?.description
+  )
 }
 
 function resolveShouldIndex(isIndexableHost, page, site) {
@@ -282,8 +306,8 @@ export async function buildMetadataForSite(siteSlug, slugParts = []) {
   const fallbackCanonical = getPrimaryUrl(site, pathname)
   const canonical = resolveCanonicalUrl({ page, site, pathname, fallbackCanonical })
   const currentOrigin = resolveCurrentOriginValue(canonical)
-  const title = resolveTitleSeo(page, site)
-  const description = resolveDescriptionSeo(page, site)
+  const title = resolveTitleSeo(page, site, pathname)
+  const description = resolveDescriptionSeo(page, site, pathname)
 
   return buildPageMetadataObject({
     title,
