@@ -2528,12 +2528,14 @@ export const getHomepageReviewsForSite = async (siteSlug) => {
   try {
     const siteSlugs = getEquivalentSiteSlugs(siteSlug)
     const reviews = await client.fetch(
-      groq`*[_type == "review" && site->slug.current in $siteSlugs] | order(_createdAt desc){
+      groq`*[_type == "review" && site->slug.current in $siteSlugs] | order(coalesce(sourceUpdatedAt, _createdAt) desc){
         _id,
         "id": _id,
         author,
         body,
         reviewerLocation,
+        reviewerPhotoUrl,
+        source,
         "stars": coalesce(stars, rating, 5),
         reviewerPhoto{
           crop,

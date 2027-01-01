@@ -39,8 +39,10 @@ function uniqueReviews(list) {
 
 /**
  * Customer stories: one big quote at a time, with a counter and arrows.
- * Live Google reviews (`google`, from the Places API) come first; without them
- * it shows the section's picked Sanity reviews, else the site's reviews.
+ * Shows whichever list is longer: the section's picked Sanity reviews (else the
+ * site's, which include every review the Business Profile sync pulled in), or the
+ * live Places API reviews (`google`), which Google caps at five. The Google
+ * rating line shows whenever the Places API answered.
  */
 export default function Testimonials({
   section = null,
@@ -48,10 +50,10 @@ export default function Testimonials({
   google = null,
   sectionId = REVIEWS_ANCHOR_ID,
 }) {
-  const fromGoogle = Boolean(google?.reviews?.length)
-  const list = uniqueReviews(
-    fromGoogle ? google.reviews : section?.reviews?.length ? section.reviews : reviews,
-  )
+  const sanityList = uniqueReviews(section?.reviews?.length ? section.reviews : reviews)
+  const googleList = uniqueReviews(google?.reviews)
+  const list = googleList.length > sanityList.length ? googleList : sanityList
+  const showGoogleCredit = Boolean(google && (google.rating || google.reviews?.length))
   const [index, setIndex] = useState(0)
   // Optional glass banner above the reviews (Sanity: Testimonials → Glass banner).
   const banner = section?.glassBanner?.title ? section.glassBanner : null
@@ -91,7 +93,7 @@ export default function Testimonials({
       {...getDevSectionAttributes({
         id: sectionId,
         markup: 'src/components/testimonials.jsx',
-        content: 'Google reviews (Places API), else Sanity reviews',
+        content: 'Sanity reviews (synced from Google Business Profile), else Places API reviews',
       })}
     >
       {bannerBlock}
@@ -182,7 +184,7 @@ export default function Testimonials({
             </figcaption>
           </figure>
 
-          {fromGoogle ? (
+          {showGoogleCredit ? (
             <p className="testimonials__credit">
               <span>
                 {google.rating ? `${google.rating.toFixed(1)} ★ on Google` : 'Reviews from Google'}
